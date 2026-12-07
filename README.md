@@ -43,8 +43,13 @@ Claude reads  →  code checks the page  →  a maker clears the flags  →  a d
 
 ## Architecture
 
+<img src="docs/architecture.png" alt="Gatekeeper architecture: inputs, local reading, Claude extraction, code checks, maker and checker, outputs" width="100%">
+
+<details>
+<summary><b>Detailed flow (Mermaid)</b></summary>
+
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph IN["Inputs"]
     RHP["RHP PDF<br/>554 pages"]
     SNAP["Provided snapshots<br/>price-band ad, NSE/BSE,<br/>anchor letter"]
@@ -105,6 +110,8 @@ flowchart LR
   class MAK,NOTE,CHK person
   class RHP,SNAP,POL input
 ```
+
+</details>
 
 **Orchestration.** The whole case is one [Mastra](https://mastra.ai) workflow of eight stages: ingest, extract, fill gaps, analyse, maker review, notify checker, checker approval, publish. The two human stages suspend the run until a person acts. **Guard rails around the model:** an allowlist of models, a price check before every call, a hard budget cap in code, and every call traced in Langfuse.
 
