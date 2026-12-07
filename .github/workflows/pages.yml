@@ -25,6 +25,8 @@ jobs:
           cache: npm
           cache-dependency-path: app/package-lock.json
       - run: npm ci
+      # the lockfile was made on Windows; npm skips the Linux-only native builds (npm/cli#4828)
+      - run: npm install --no-save @rollup/rollup-linux-x64-gnu@4.70.0 @next/swc-linux-x64-gnu@15.5.29
       - run: npm test
       - name: Static build (no server routes)
         run: |
