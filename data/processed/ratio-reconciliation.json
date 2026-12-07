@@ -1,0 +1,49 @@
+{
+ "rows": [
+  {
+   "metric": "EBITDA margin FY26 (%)",
+   "ours": 28.85,
+   "rhp": 28.85,
+   "src": "p.151, p.432",
+   "def": "same: EBITDA / revenue from operations"
+  },
+  {
+   "metric": "Revenue growth FY26 vs FY25 (%)",
+   "ours": -22.69,
+   "rhp": -22.69,
+   "src": "p.437",
+   "def": "same"
+  },
+  {
+   "metric": "Issue size at ₹700 cap (₹ cr)",
+   "ours": 852.18,
+   "rhp": 852.18,
+   "src": "public announcement (cap from price-band advert)",
+   "def": "same: OFS shares × cap"
+  },
+  {
+   "metric": "PAT margin FY26 (%)",
+   "ours": 13.75,
+   "rhp": 13.75,
+   "src": "p.432 (total income ₹3,699.39m quoted from p.432)",
+   "def": "same: PAT / total income"
+  },
+  {
+   "metric": "ROE FY26 (%)",
+   "ours": 9.2,
+   "rhp": 9.75,
+   "src": "p.151",
+   "def": "DIFFERS: ours = PAT / closing equity; RHP = PAT / average equity ((5,531.59 + 4,901.38) / 2 → 9.75%)"
+  },
+  {
+   "metric": "Debt to equity FY26 (x)",
+   "ours": 0.21,
+   "rhp": 0.14,
+   "src": "p.397 definition, net debt ₹774.31m p.432",
+   "def": "DIFFERS: ours = gross borrowings / equity; RHP = net debt / equity (774.31 / 5,531.59 = 0.14)"
+  }
+ ],
+ "same": 4,
+ "defDiff": 2,
+ "wrong": 0
+}

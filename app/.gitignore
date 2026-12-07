@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# secrets — never commit
+.env
+.env*.local
+
+# local spend ledger for the Claude API budget guard
+data/spend-ledger.json

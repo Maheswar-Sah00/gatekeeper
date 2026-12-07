@@ -1,0 +1,27 @@
+# dependencies and builds
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# secrets: never commit
+.env
+.env*.local
+
+# local ledgers and run state
+data/spend-ledger.json
+data/tool-ledger.json
+data/snapshots/
+
+# internal planning notes and the organiser's theme files (not part of the product)
+.claude/
+themes/
+jury/
+RESEARCH.md
+TRACK_DECISION.md
+AUDIT_VS_LOSSES.md
+IDEA_SUBMISSION.md
+SUBMISSION_FORM.md
+
+# OCR language data (downloaded on first use)
+app/.ocr-cache/
