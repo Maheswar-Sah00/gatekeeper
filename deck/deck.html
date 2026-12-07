@@ -119,6 +119,25 @@
     border:1px solid transparent; background:linear-gradient(160deg,#26262a,#17171a) padding-box, var(--edge2) border-box; box-shadow:4px 4px 10px rgba(0,0,0,.65); }
   .live b { width:9px; height:9px; border-radius:2px; background:var(--ok); box-shadow:0 0 10px var(--ok); }
   .live span { color:var(--amber); font-family:"JBMono", monospace; font-size:17px; }
+  /* slide 2: every RHP page */
+  .rhpgrid { display:grid; grid-template-columns:repeat(62,1fr); gap:3px; }
+  .rhpgrid i { aspect-ratio:1; border-radius:3px; background:rgba(255,255,255,.055); }
+  .gridcap { display:flex; justify-content:space-between; margin-top:16px; font-size:18px; color:var(--muted); }
+  .gridcap .lit { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:10px; background:linear-gradient(135deg,var(--y),var(--heat)); vertical-align:-1px; }
+  .gridcap .mono { color:var(--faint); font-size:15px; }
+  .cap { margin:20px 0 0; font-size:22px; color:var(--muted); display:flex; align-items:center; gap:14px; letter-spacing:-.01em; }
+  .tag { font-size:15px; font-weight:600; padding:5px 12px; border-radius:8px; color:var(--c); background:color-mix(in srgb, var(--c) 14%, transparent); }
+  .fence { position:relative; margin-top:58px; padding:44px 34px 34px; border-radius:26px; border:1.5px dashed rgba(255,179,71,.35); background:rgba(255,179,71,.02); }
+  .fence-l { position:absolute; top:-15px; left:30px; padding:2px 14px; background:var(--ink); color:var(--amber); font-size:17px; font-weight:500; }
+  .card.ic { display:grid; grid-template-columns:56px 1fr; column-gap:18px; align-items:start; }
+  .card.ic i { grid-row:span 2; font-style:normal; font-family:"JBMono",monospace; font-size:17px; width:52px; height:52px; border-radius:14px; display:grid; place-items:center; color:#1a0d05; background:linear-gradient(135deg,var(--y),var(--heat)); }
+  .adds { list-style:none; margin:16px 0 0; padding:0; counter-reset:a; }
+  .adds li { counter-increment:a; display:flex; align-items:center; gap:16px; padding:13px 0; font-size:22px; color:var(--hi); border-top:1px solid var(--line); }
+  .adds li:first-child { border-top:0; }
+  .adds li::before { content:counter(a); font-family:"JBMono",monospace; font-size:15px; width:32px; height:32px; border-radius:9px; display:grid; place-items:center; color:var(--amber); background:rgba(255,179,71,.1); }
+  .today { margin-top:20px; padding:12px 16px; border-radius:12px; font-size:18px; color:var(--muted); background:rgba(154,217,154,.06); display:flex; align-items:center; gap:10px; }
+  .today b { width:9px; height:9px; border-radius:2px; background:var(--ok); box-shadow:0 0 10px var(--ok); }
+  .today span { color:var(--ok); font-weight:500; }
 </style>
 </head>
 <body>
@@ -141,12 +160,13 @@
 <!-- 2 Problem -->
 <section class="s mid">
   <h2><span class="lead grad">The job today</span><span class="main grad">Same work, every IPO, against the clock.</span></h2>
-  <div class="row c3" style="margin-top:80px">
+  <div class="row c3" style="margin-top:56px">
     <div><div class="num grad">554</div><div class="numlbl">pages in Tonbo’s RHP</div></div>
+    <div><div class="num grad">~30</div><div class="numlbl">facts to find and trace by hand</div></div>
     <div><div class="num grad">~4 days</div><div class="numlbl">from RHP to anchor book</div></div>
-    <div><div class="num grad">Every</div><div class="numlbl">number traced to a page, by hand</div></div>
   </div>
-  <p class="sub" style="margin-top:80px">Analysts should spend their hours on judgement, not on copying figures out of a PDF.</p>
+  <div class="rhpgrid" data-pages="1,2,3,5,8,9,13,28,29,32,35,75,89,95,102,119,125,126,129,131,139,145,146,149,150,154,257,296,297,330,394,396,397,403,406,409,432,437,441,445,446,454,474,476,477,478,480,493" style="margin-top:58px"></div>
+  <div class="gridcap"><span><b class="lit"></b>The 48 pages the facts sit on</span><span class="mono">p.1 → p.554</span></div>
   <span class="pg"></span>
 </section>
 
@@ -427,8 +447,8 @@
 <section class="s mid" style="padding-top:64px">
   <h2><span class="main grad" style="font-size:50px">Maker clears. Checker signs. Nobody signs their own work.</span></h2>
   <div class="row c2" style="margin-top:40px;gap:30px">
-    <div><div class="shot" style="height:470px"><img src="img/open.png" alt="All exceptions cleared, ready for a second person"></div><p class="sub" style="font-size:19px;margin-top:18px">All flags cleared by the maker</p></div>
-    <div><div class="shot" style="height:470px"><img src="img/approved.png" alt="Approved by the checker"></div><p class="sub" style="font-size:19px;margin-top:18px">Signed by a different person; the maker’s own approval was refused</p></div>
+    <div><div class="shot" style="height:470px"><img src="img/open.png" alt="All exceptions cleared, ready for a second person"></div><p class="cap"><span class="tag" style="--c:var(--heat)">1 · Maker</span>Clears every flag, with a reason</p></div>
+    <div><div class="shot" style="height:470px"><img src="img/approved.png" alt="Approved by the checker"></div><p class="cap"><span class="tag" style="--c:var(--mag)">2 · Checker</span>Signs. The maker’s own approval was refused.</p></div>
   </div>
   <span class="pg"></span>
 </section>
@@ -450,11 +470,14 @@
 <!-- 11 Inside the bank -->
 <section class="s mid">
   <h2><span class="lead grad">Data and deployment</span><span class="main grad">Built to sit inside the bank.</span></h2>
-  <div class="row c2" style="margin-top:64px">
-    <div class="card"><h3>Claude on Bedrock, in AU’s AWS</h3><p>Offer documents stay in the bank’s cloud.</p></div>
-    <div class="card"><h3>Policy and limits never touch the AI</h3><p>Only public RHP pages reach the model.</p></div>
-    <div class="card"><h3>Snapshots, not live scraping</h3><p>Dated, hashed copies the bank provides.</p></div>
-    <div class="card"><h3>A log no one can quietly edit</h3><p>Each entry seals the one before it.</p></div>
+  <div class="fence">
+    <span class="fence-l">AU Bank · its own AWS account</span>
+    <div class="row c2">
+      <div class="card ic"><i>01</i><h3>Claude on Bedrock, in AU’s AWS</h3><p>Offer documents stay in the bank’s cloud.</p></div>
+      <div class="card ic"><i>02</i><h3>Policy and limits never touch the AI</h3><p>Only public RHP pages reach the model.</p></div>
+      <div class="card ic"><i>03</i><h3>Snapshots, not live scraping</h3><p>Dated, hashed copies the bank provides.</p></div>
+      <div class="card ic"><i>04</i><h3>A log no one can quietly edit</h3><p>Each entry seals the one before it.</p></div>
+    </div>
   </div>
   <span class="pg"></span>
 </section>
@@ -465,7 +488,7 @@
   <div class="row c2" style="margin-top:64px;gap:30px">
     <div class="card">
       <h3>Add</h3>
-      <p style="font-size:21px;line-height:1.9;margin-top:14px">The full input package<br>Anchor-book analysis<br>A second IPO<br>Maker, checker and viewer logins</p>
+      <ol class="adds"><li>The full input package</li><li>Anchor-book analysis</li><li>A second IPO</li><li>Maker, checker and viewer logins</li></ol>
     </div>
     <div class="card">
       <h3>Measure</h3>
@@ -475,6 +498,7 @@
         <div>Facts with a page</div><div class="v">100%</div><div></div>
         <div>Drafting time saved</div><div class="v">≥ 60%</div><div></div>
       </div>
+      <div class="today"><b></b>Today on Tonbo: <span>32 / 32</span> facts right · <span>0</span> wrong page references</div>
     </div>
   </div>
   <span class="pg"></span>
@@ -510,6 +534,10 @@
   });
   const cols = [RAMP[0], RAMP[1], RAMP[2], RAMP[3], null, RAMP[3], RAMP[5], null, RAMP[5]];
   document.querySelectorAll("[data-logo]").forEach((el) => { el.innerHTML = cols.map((c) => `<i${c ? ` style="background:${c}"` : ""}></i>`).join(""); });
+  document.querySelectorAll(".rhpgrid").forEach((el) => {
+    const lit = new Set(el.dataset.pages.split(",").map(Number));
+    el.innerHTML = Array.from({ length: 554 }, (_, i) => lit.has(i + 1) ? `<i style="background:${RAMP[Math.min(5, Math.floor((i / 554) * 6))]};box-shadow:0 0 8px rgba(242,98,46,.45)"></i>` : "<i></i>").join("");
+  });
 </script>
 </body>
 </html>
