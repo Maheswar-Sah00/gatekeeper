@@ -143,6 +143,13 @@
   .byline { position:absolute; left:100px; bottom:40px; display:flex; align-items:baseline; gap:18px; }
   .byline .who { font-size:24px; font-weight:600; color:var(--hi); letter-spacing:-.02em; }
   .byline .what { font-size:16px; color:var(--faint); }
+  .cov { display:grid; grid-template-columns:auto 1fr auto; gap:0 20px; margin-top:12px; align-items:center; }
+  .cov > div { padding:12px 0; border-top:1px solid var(--line); }
+  .cov > div:nth-child(-n+3) { border-top:0; }
+  .cv-n { font-size:20px; color:var(--hi); font-weight:500; white-space:nowrap; }
+  .cv-n small { font-size:14px; color:var(--faint); font-weight:400; margin-left:6px; }
+  .cv-t { font-size:17px; color:var(--muted); }
+  .chip.nx { color:var(--faint); background:rgba(255,255,255,.04); border:1px dashed rgba(255,255,255,.14); }
 </style>
 </head>
 <body>
@@ -483,6 +490,16 @@
       <div class="card ic"><i>03</i><h3>Snapshots, not live scraping</h3><p>Dated, hashed copies the bank provides.</p></div>
       <div class="card ic"><i>04</i><h3>A log no one can quietly edit</h3><p>Each entry seals the one before it.</p></div>
     </div>
+  </div>
+  <span class="pg"></span>
+</section>
+
+<!-- 11b Brief coverage -->
+<section class="s mid">
+  <h2><span class="lead grad">Against the UC2 brief</span><span class="main grad">What’s done, and what’s next.</span></h2>
+  <div class="row c2" style="margin-top:48px;gap:30px">
+    <div class="card"><h3>Tasks</h3><div class="cov"><div class="cv-n">T1 Ingest</div><div class="cv-t">OCR, checksums, dated snapshots</div><div><span class="chip ok">Done</span></div><div class="cv-n">T2 Extract</div><div class="cv-t">Value, unit, page, sentence</div><div><span class="chip ok">Done</span></div><div class="cv-n">T3 Validate</div><div class="cv-t">Conflicts never auto-picked</div><div><span class="chip ok">Done</span></div><div class="cv-n">T4 Calculate</div><div class="cv-t">7 policy checks + limits, in code</div><div><span class="chip ok">Done</span></div><div class="cv-n">T5 Generate</div><div class="cv-t">Excel + Word, every fact labelled</div><div><span class="chip ok">Done</span></div><div class="cv-n">T6 Review</div><div class="cv-t">Maker–checker, hash-chained log</div><div><span class="chip warn">Partial</span></div><div class="cv-n">Anchor analysis</div><div class="cv-t">From the anchor letter</div><div><span class="chip nx">Next</span></div></div></div>
+    <div class="card"><h3>Scored rubric, on Tonbo</h3><div class="cov"><div class="cv-n">Extraction <small>20%</small></div><div class="cv-t">32 / 32 facts</div><div><span class="chip ok">Met</span></div><div class="cv-n">Numerical <small>20%</small></div><div class="cv-t">Code only, RHP reconciled</div><div><span class="chip ok">Met</span></div><div class="cv-n">Traceability <small>15%</small></div><div class="cv-t">0 wrong page refs</div><div><span class="chip ok">Met</span></div><div class="cv-n">Policy <small>15%</small></div><div class="cv-t">7 of 7 checks tested</div><div><span class="chip ok">Met</span></div><div class="cv-n">Usability <small>10%</small></div><div class="cv-t">Correct, approve, history</div><div><span class="chip ok">Met</span></div><div class="cv-n">Completeness <small>10%</small></div><div class="cv-t">Note sections filled</div><div><span class="chip nx">To measure</span></div><div class="cv-n">Productivity <small>10%</small></div><div class="cv-t">Timed manual draft</div><div><span class="chip nx">To measure</span></div></div></div>
   </div>
   <span class="pg"></span>
 </section>
