@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 660" width="1400" height="660" font-family="InterS, Inter, system-ui, sans-serif">
+<defs>
+  <linearGradient id="gCode" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#202024"/><stop offset="1" stop-color="#141416"/></linearGradient>
+  <linearGradient id="gAi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d2012"/><stop offset="1" stop-color="#1d130e"/></linearGradient>
+  <linearGradient id="gPeople" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d1522"/><stop offset="1" stop-color="#170e13"/></linearGradient>
+  <linearGradient id="gStore" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26262b"/><stop offset="1" stop-color="#161618"/></linearGradient>
+<marker id="aC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9a9aa3"/></marker>
+<marker id="aCs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#9a9aa3"/></marker>
+<marker id="aA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f2622e"/></marker>
+<marker id="aAs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#f2622e"/></marker>
+<marker id="aP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d6336c"/></marker>
+<marker id="aPs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#d6336c"/></marker>
+<marker id="aE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffb347"/></marker>
+<marker id="aEs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#ffb347"/></marker>
+</defs>
+<style>
+  .at { font-size:15px; font-weight:500; fill:#fafafa; }
+  .as { font-size:12px; fill:#a1a1aa; }
+  .al { font-size:12px; fill:#c9c9cf; }
+  .az { font-size:13px; fill:#8a8a92; font-weight:500; letter-spacing:.2px; }
+</style>
+<rect x="150" y="2" width="1075" height="618" rx="20" fill="rgba(242,98,46,.025)" stroke="#f2622e" stroke-opacity=".45" stroke-width="1.4" stroke-dasharray="8 6"/>
+<text x="168" y="26" class="az" fill="#f2a06b">AU Bank · its own AWS account · nothing below leaves it</text>
+<rect x="370" y="115" width="835" height="485" rx="16" fill="rgba(255,255,255,.018)" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/>
+<text x="540" y="138" class="az">Gatekeeper app server · Next.js</text>
+<circle cx="60" cy="215" r="13" fill="#2a1420" stroke="#d6336c" stroke-width="1.5"/>
+<path d="M38,259 q0,-27 22,-27 q22,0 22,27 z" fill="#2a1420" stroke="#d6336c" stroke-width="1.5"/>
+<text x="60" y="279" class="at" text-anchor="middle">Maker</text>
+<text x="60" y="295" class="as" text-anchor="middle">DCM analyst</text>
+<circle cx="60" cy="360" r="13" fill="#2a1420" stroke="#d6336c" stroke-width="1.5"/>
+<path d="M38,404 q0,-27 22,-27 q22,0 22,27 z" fill="#2a1420" stroke="#d6336c" stroke-width="1.5"/>
+<text x="60" y="424" class="at" text-anchor="middle">Checker</text>
+<text x="60" y="440" class="as" text-anchor="middle">Head of DCM</text>
+<rect x="175" y="230" width="160" height="160" rx="12" fill="url(#gCode)" stroke="rgba(255,255,255,.22)" stroke-width="1.3"/>
+<text x="187" y="255" class="at">Reviewer UI</text>
+<text x="187" y="273" class="as">Next.js, in the browser</text>
+<text x="187" y="288" class="as">exceptions · facts</text>
+<text x="187" y="303" class="as">policy · approval</text>
+<text x="187" y="318" class="as">RHP page viewer</text>
+<path d="M90,262 L173,288" fill="none" stroke="#d6336c" stroke-width="1.6" marker-end="url(#aP)"/>
+<text x="122" y="250" class="al" text-anchor="middle">clears flags</text>
+<path d="M90,404 L173,356" fill="none" stroke="#d6336c" stroke-width="1.6" marker-end="url(#aP)"/>
+<text x="145" y="410" class="al" text-anchor="middle">approves</text>
+<rect x="390" y="150" width="130" height="435" rx="12" fill="url(#gCode)" stroke="rgba(255,255,255,.22)" stroke-width="1.3"/>
+<text x="402" y="175" class="at">Mastra · W25</text><text x="402" y="192" class="as">workflow · API</text>
+<rect x="400" y="206" width="110" height="34" rx="8" fill="#1b1b1f" stroke="rgba(255,255,255,.1)"/>
+<circle cx="414" cy="223" r="4" fill="#ffb347"/>
+<text x="424" y="227" class="as" fill="#e4e4e7" style="fill:#e4e4e7">Ingest</text>
+<rect x="400" y="252" width="110" height="34" rx="8" fill="#1b1b1f" stroke="rgba(255,255,255,.1)"/>
+<circle cx="414" cy="269" r="4" fill="#ffb347"/>
+<text x="424" y="273" class="as" fill="#e4e4e7" style="fill:#e4e4e7">Extract</text>
+<rect x="400" y="298" width="110" height="34" rx="8" fill="#1b1b1f" stroke="rgba(255,255,255,.1)"/>
+<circle cx="414" cy="315" r="4" fill="#ffb347"/>
+<text x="424" y="319" class="as" fill="#e4e4e7" style="fill:#e4e4e7">Fill gaps</text>
+<rect x="400" y="344" width="110" height="34" rx="8" fill="#1b1b1f" stroke="rgba(255,255,255,.1)"/>
+<circle cx="414" cy="361" r="4" fill="#ffb347"/>
+<text x="424" y="365" class="as" fill="#e4e4e7" style="fill:#e4e4e7">Analyse</text>
+<rect x="400" y="390" width="110" height="34" rx="8" fill="#2a1420" stroke="#d6336c"/>
+<circle cx="414" cy="407" r="4" fill="#d6336c"/>
+<text x="424" y="411" class="as" fill="#e4e4e7" style="fill:#e4e4e7">Maker review</text>
+<rect x="400" y="436" width="110" height="34" rx="8" fill="#1b1b1f" stroke="rgba(255,255,255,.1)"/>
+<circle cx="414" cy="453" r="4" fill="#ffb347"/>
+<text x="424" y="457" class="as" fill="#e4e4e7" style="fill:#e4e4e7">Notify checker</text>
+<rect x="400" y="482" width="110" height="34" rx="8" fill="#2a1420" stroke="#d6336c"/>
+<circle cx="414" cy="499" r="4" fill="#d6336c"/>
+<text x="424" y="503" class="as" fill="#e4e4e7" style="fill:#e4e4e7">Checker signs</text>
+<rect x="400" y="528" width="110" height="34" rx="8" fill="#1b1b1f" stroke="rgba(255,255,255,.1)"/>
+<circle cx="414" cy="545" r="4" fill="#ffb347"/>
+<text x="424" y="549" class="as" fill="#e4e4e7" style="fill:#e4e4e7">Publish</text>
+<path d="M335,310 L388,310" fill="none" stroke="#9a9aa3" stroke-width="1.6" marker-end="url(#aC)"/>
+<text x="361" y="302" class="al" text-anchor="middle">HTTPS</text>
+<rect x="560" y="152" width="130" height="72" rx="12" fill="url(#gCode)" stroke="rgba(255,255,255,.22)" stroke-width="1.3"/>
+<text x="572" y="177" class="at">Ingest + OCR</text>
+<text x="572" y="195" class="as">pdf-parse · MuPDF</text>
+<text x="572" y="210" class="as">Tesseract, local</text>
+<rect x="725" y="152" width="130" height="72" rx="12" fill="url(#gAi)" stroke="#f2622e" stroke-width="1.3"/>
+<text x="737" y="177" class="at">Extraction</text>
+<text x="737" y="195" class="as">48 of 554 pages</text>
+<text x="737" y="210" class="as">budget cap per call</text>
+<rect x="890" y="152" width="130" height="72" rx="12" fill="url(#gCode)" stroke="rgba(255,255,255,.22)" stroke-width="1.3"/>
+<text x="902" y="177" class="at">Citation check</text>
+<text x="902" y="195" class="as">sentence on page?</text>
+<text x="902" y="210" class="as">value in sentence?</text>
+<rect x="1055" y="152" width="130" height="72" rx="12" fill="url(#gCode)" stroke="rgba(255,255,255,.22)" stroke-width="1.3"/>
+<text x="1067" y="177" class="at">Policy + ratios</text>
+<text x="1067" y="195" class="as">7 checks · limits</text>
+<text x="1067" y="210" class="as">risk checklist</text>
+<path d="M520,188 L558,188" fill="none" stroke="#9a9aa3" stroke-width="1.6" marker-end="url(#aC)"/>
+<path d="M690,188 L723,188" fill="none" stroke="#f2622e" stroke-width="1.6" marker-end="url(#aA)"/>
+<path d="M855,188 L888,188" fill="none" stroke="#9a9aa3" stroke-width="1.6" marker-end="url(#aC)"/>
+<path d="M1020,188 L1053,188" fill="none" stroke="#9a9aa3" stroke-width="1.6" marker-end="url(#aC)"/>
+<rect x="720" y="30" width="140" height="62" rx="12" fill="url(#gAi)" stroke="#f2622e" stroke-width="1.3"/>
+<text x="732" y="55" class="at">Claude · Bedrock</text>
+<text x="732" y="73" class="as">in AU's AWS region</text>
+<rect x="1055" y="30" width="140" height="62" rx="12" fill="url(#gCode)" stroke="rgba(255,255,255,.22)" stroke-width="1.3"/>
+<text x="1067" y="55" class="at">Langfuse · W23</text>
+<text x="1067" y="73" class="as">traces · cost · scores</text>
+<path d="M775,150 L775,94" fill="none" stroke="#f2622e" stroke-width="1.6" marker-end="url(#aA)"/>
+<text x="768" y="109" class="al" text-anchor="end">public RHP pages</text>
+<path d="M810,94 L810,150" fill="none" stroke="#f2622e" stroke-width="1.6" marker-end="url(#aA)"/>
+<text x="818" y="109" class="al" text-anchor="start">value · page · quote</text>
+<path d="M860,61 L1053,61" fill="none" stroke="#9a9aa3" stroke-width="1.6" marker-end="url(#aC)"/>
+<text x="957" y="53" class="al" text-anchor="middle">every call traced (self-hosted)</text>
+<path d="M560,299 a65.0,9 0 0,0 130,0 v68 a65.0,9 0 0,1 -130,0 z" fill="url(#gStore)" stroke="#ffb347" stroke-opacity=".55" stroke-width="1.3"/>
+<ellipse cx="625.0" cy="299" rx="65.0" ry="9" fill="#2a2a2f" stroke="#ffb347" stroke-opacity=".55" stroke-width="1.3"/>
+<text x="572" y="330" class="at">Documents</text>
+<text x="572" y="347" class="as">RHP · snapshots</text>
+<text x="572" y="362" class="as">SHA-256</text>
+<path d="M725,299 a65.0,9 0 0,0 130,0 v68 a65.0,9 0 0,1 -130,0 z" fill="url(#gStore)" stroke="#ffb347" stroke-opacity=".55" stroke-width="1.3"/>
+<ellipse cx="790.0" cy="299" rx="65.0" ry="9" fill="#2a2a2f" stroke="#ffb347" stroke-opacity=".55" stroke-width="1.3"/>
+<text x="737" y="330" class="at">Audit log</text>
+<text x="737" y="347" class="as">hash chain</text>
+<text x="737" y="362" class="as">append-only</text>
+<path d="M890,299 a65.0,9 0 0,0 130,0 v68 a65.0,9 0 0,1 -130,0 z" fill="url(#gStore)" stroke="#ffb347" stroke-opacity=".55" stroke-width="1.3"/>
+<ellipse cx="955.0" cy="299" rx="65.0" ry="9" fill="#2a2a2f" stroke="#ffb347" stroke-opacity=".55" stroke-width="1.3"/>
+<text x="902" y="330" class="at">Case store</text>
+<text x="902" y="347" class="as">facts · exceptions</text>
+<text x="902" y="362" class="as">approval</text>
+<path d="M1055,299 a65.0,9 0 0,0 130,0 v68 a65.0,9 0 0,1 -130,0 z" fill="url(#gStore)" stroke="#ffb347" stroke-opacity=".55" stroke-width="1.3"/>
+<ellipse cx="1120.0" cy="299" rx="65.0" ry="9" fill="#2a2a2f" stroke="#ffb347" stroke-opacity=".55" stroke-width="1.3"/>
+<text x="1067" y="330" class="at">Policy + limits</text>
+<text x="1067" y="347" class="as">Investment Policy</text>
+<text x="1067" y="362" class="as">exposure book</text>
+<path d="M625,224 L625,288" fill="none" stroke="#9a9aa3" stroke-width="1.6" marker-end="url(#aC)"/>
+<text x="633" y="262" class="al" text-anchor="start">pages, hash</text>
+<path d="M955,224 L955,288" fill="none" stroke="#9a9aa3" stroke-width="1.6" marker-end="url(#aC)"/>
+<text x="963" y="262" class="al" text-anchor="start">facts + flags</text>
+<path d="M1120,290 L1120,226" fill="none" stroke="#9a9aa3" stroke-width="1.6" marker-end="url(#aC)"/>
+<text x="1128" y="262" class="al" text-anchor="start">rules</text>
+<rect x="560" y="455" width="130" height="72" rx="12" fill="url(#gCode)" stroke="rgba(255,255,255,.22)" stroke-width="1.3"/>
+<text x="572" y="480" class="at">Gap-fill agent</text>
+<text x="572" y="498" class="as">snapshot inbox first</text>
+<text x="572" y="513" class="as">same quote check</text>
+<rect x="725" y="455" width="130" height="72" rx="12" fill="url(#gCode)" stroke="rgba(255,255,255,.22)" stroke-width="1.3"/>
+<text x="737" y="480" class="at">Source viewer</text>
+<text x="737" y="498" class="as">page image +</text>
+<text x="737" y="513" class="as">highlight boxes</text>
+<rect x="890" y="455" width="130" height="72" rx="12" fill="url(#gPeople)" stroke="#d6336c" stroke-width="1.3"/>
+<text x="902" y="480" class="at">Maker–checker</text>
+<text x="902" y="498" class="as">four-eyes gate</text>
+<text x="902" y="513" class="as">self-approval: 422</text>
+<rect x="1055" y="455" width="130" height="72" rx="12" fill="url(#gCode)" stroke="rgba(255,255,255,.22)" stroke-width="1.3"/>
+<text x="1067" y="480" class="at">Exports</text>
+<text x="1067" y="498" class="as">Excel · Word</text>
+<text x="1067" y="513" class="as">exception report</text>
+<path d="M625,455 L625,378" fill="none" stroke="#9a9aa3" stroke-width="1.6" marker-end="url(#aC)"/>
+<text x="618" y="425" class="al" text-anchor="end">dated snapshots</text>
+<path d="M688,372 L745,453" fill="none" stroke="#9a9aa3" stroke-width="1.6" marker-end="url(#aC)"/>
+<text x="705" y="444" class="al" text-anchor="end">page image</text>
+<path d="M955,455 L955,378" fill="none" stroke="#d6336c" stroke-width="1.6" marker-end="url(#aP)" marker-start="url(#aPs)"/>
+<text x="963" y="425" class="al" text-anchor="start">clear · approve</text>
+<path d="M898,455 L847,378" fill="none" stroke="#9a9aa3" stroke-width="1.6" marker-end="url(#aC)"/>
+<text x="843" y="398" class="al" text-anchor="end">every action</text>
+<path d="M1014,372 L1077,453" fill="none" stroke="#9a9aa3" stroke-width="1.6" marker-end="url(#aC)"/>
+<text x="1085" y="418" class="al" text-anchor="start">approved case</text>
+<rect x="1248" y="420" width="150" height="190" rx="14" fill="none" stroke="#ffb347" stroke-opacity=".5" stroke-dasharray="5 5"/>
+<text x="1260" y="442" class="az" style="fill:#ffc27a">Live web · off unless</text><text x="1260" y="458" class="az" style="fill:#ffc27a">the bank allows it</text>
+<rect x="1260" y="472" width="126" height="56" rx="12" fill="#121214" stroke="rgba(255,255,255,.28)" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="1272" y="497" class="at">Exa · S21</text>
+<text x="1272" y="515" class="as">approved domains</text>
+<rect x="1260" y="540" width="126" height="56" rx="12" fill="#121214" stroke="rgba(255,255,255,.28)" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="1272" y="565" class="at">Firecrawl · S22</text>
+<text x="1272" y="583" class="as">dated snapshot</text>
+<path d="M625,527 L625,572 L1246,572" fill="none" stroke="#ffb347" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#aE)"/>
+<text x="900" y="564" class="al" text-anchor="middle">search + fetch, only if authorised</text>
+<rect x="4" y="22" width="140" height="58" rx="12" fill="#121214" stroke="rgba(255,255,255,.28)" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="16" y="47" class="at">Deepgram · W16</text>
+<text x="16" y="65" class="as">dictation</text>
+<path d="M255,230 L255,51 L146,51" fill="none" stroke="#ffb347" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#aE)"/>
+<text x="200" y="43" class="al" text-anchor="middle">voice → text</text>
+<rect x="4" y="545" width="140" height="58" rx="12" fill="#121214" stroke="rgba(255,255,255,.28)" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="16" y="570" class="at">Resend · W23</text>
+<text x="16" y="588" class="as">email</text>
+<path d="M390,568 L146,568" fill="none" stroke="#ffb347" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#aE)"/>
+<text x="262" y="560" class="al" text-anchor="middle">ready to approve</text>
+<path d="M60,545 L60,462" fill="none" stroke="#ffb347" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#aE)"/>
+<text x="68" y="510" class="al" text-anchor="start">email</text>
+<rect x="160" y="636" width="18" height="14" rx="4" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/><text x="186" y="648" class="as">code, no AI</text>
+<rect x="320" y="636" width="18" height="14" rx="4" fill="none" stroke="#f2622e" stroke-width="1.5"/><text x="346" y="648" class="as">AI</text>
+<rect x="480" y="636" width="18" height="14" rx="4" fill="none" stroke="#d6336c" stroke-width="1.5"/><text x="506" y="648" class="as">a person acts</text>
+<rect x="640" y="636" width="18" height="14" rx="4" fill="none" stroke="#ffb347" stroke-width="1.5" stroke-dasharray="4 3"/><text x="666" y="648" class="as">optional outside API</text>
+<ellipse cx="809" cy="640" rx="9" ry="3.5" fill="none" stroke="#ffb347" stroke-opacity=".7"/><path d="M800,640 v9 a9,3.5 0 0,0 18,0 v-9" fill="none" stroke="#ffb347" stroke-opacity=".7"/><text x="826" y="648" class="as">data store</text>
+</svg>
