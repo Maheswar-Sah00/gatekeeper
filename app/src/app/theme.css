@@ -1,0 +1,53 @@
+.themeSwitch{width:42px;height:42px;display:grid;place-items:center;flex:none;border:0;background:none;color:var(--hi);cursor:pointer}
+.themeSwitch svg{width:21px;height:21px}
+.themeSwitch:hover{background:#8882}
+.themeSwitch .sun,[data-theme=dark] .themeSwitch .moon{display:none}
+[data-theme=dark] .themeSwitch .sun{display:block}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:themeReveal 720ms cubic-bezier(.45,.08,.23,1) both}
+@keyframes themeReveal{
+ from{clip-path:circle(0 at var(--switch-x) var(--switch-y))}
+ to{clip-path:circle(var(--switch-radius) at var(--switch-x) var(--switch-y))}
+}
+@media(prefers-reduced-motion:reduce){::view-transition-new(root){animation:none}}
+@media(max-width:600px){.city nav{flex-wrap:wrap}.city nav a{padding:9px 6px;font-size:11px}}
+html[data-theme=dark]{
+ color-scheme:dark;--chart-positive:#dedede;--sun:linear-gradient(120deg,#fff,#dedede 65%,#fafafa);--ink:#000000;--text:#eeeeee;--hi:#ffffff;--muted:#c2c2c2;--faint:#a3a3a3;
+ --g1:#121212;--g2:#0b0b0b;--g3:#191919;--line:#292929;--bad:#ff938e;--ok:#87dec0;
+ --amber:#e6e6e6;--heat:#ffffff;--edge:linear-gradient(#393939,#252525);--edge-strong:var(--edge)
+}
+[data-theme=dark] body .city{background:#000}
+[data-theme=dark] .city:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(90deg,#000 1%,#000f 21%,#000b 49%,#0001 90%),linear-gradient(#000e,#0004 62%,#0001 83%,#000),url(/mumbai.png) center 64%/cover no-repeat;
+ filter:grayscale(1) contrast(1.35) brightness(.74)}
+[data-theme=dark] .fragments{opacity:.21;filter:grayscale(1)}
+[data-theme=dark] .bulletin,[data-theme=dark] .fieldMap,[data-theme=dark] body .side .files{background:#000;border:1px solid #252525}
+[data-theme=dark] .city nav,[data-theme=dark] body .nav{background:#060606f7;border:1px solid #282828}
+[data-theme=dark] .city nav a:last-child,[data-theme=dark] body .btn:not(.quiet),[data-theme=dark] .exposureBox button{background:var(--sun);border-color:#eee;color:#090909}
+[data-theme=dark] .logo:before{background:var(--sun)}
+[data-theme=dark] body .tabs button.on{background:#eee;border-color:#aaa;color:#060606}
+[data-theme=dark] .intro small:before,[data-theme=dark] .sectionTitle small:before{background:#fff}
+[data-theme=dark] .fieldMap i.verified,[data-theme=dark] .measure .pass{background:#dedede!important}
+@media(max-width:600px){
+ [data-theme=dark] .city:before{background:linear-gradient(#000 40%,#000e 52%,#0002 85%,#000),url(/mumbai.png) 78% bottom/auto 60% no-repeat}
+}
+[data-theme=dark] .city nav a:not(:last-child){color:var(--hi)}
+[data-theme=dark] body :is(.panel,.stepper,.tile,.exc,.gate,.pick,.sug,.bidRows>div,.sourceChoices button,.secondary,.btn.quiet),
+[data-theme=dark] body .dealInbox .files .fileDownload{background:var(--g2);border-color:var(--line);color:var(--hi)}
+[data-theme=dark] body .dealInbox>section.panel{background:transparent}
+[data-theme=dark] body .dealInbox .dropRhp,[data-theme=dark] body .reviewGuide{background:linear-gradient(120deg,#161616,#090909 65%,#101010);border-color:#373737}
+[data-theme=dark] body .dealInbox .dropRhp:hover,[data-theme=dark] body .dealInbox .dragging{border-color:var(--amber)}
+[data-theme=dark] body :is(input,textarea,select),[data-theme=dark] body .desk :is(input,select),[data-theme=dark] body .dealInbox :is(input,select),[data-theme=dark] body .who input{background:#030303;color:var(--hi);border-color:var(--line);color-scheme:dark}
+[data-theme=dark] :is(input,textarea)::placeholder{color:#999999}
+[data-theme=dark] body :is(.hero h1 span,.evidence small,.banner.demo){color:var(--text)}
+[data-theme=dark] body .exc.critical,[data-theme=dark] body .sug.conflict{background:linear-gradient(135deg,#180f0f,#0b0b0b);border-color:#352424}
+[data-theme=dark] body :is(.reviewGuide>.sourceLink,.sourceLink,.sourceChoices button.picked,.evidence .notice,.approve.ready){background:#151515;color:var(--amber);border-color:#343434}
+[data-theme=dark] body .reviewGuide p .sourceLink{background:none;color:var(--amber)}
+[data-theme=dark] body :is(.dealMeta span,.chip.critical,.chip.fail){color:#ffaca6;background:#48282b}
+[data-theme=dark] body .chip{color:var(--text);background:#232323}
+[data-theme=dark] body :is(.chip.verified,.chip.pass){color:#aff6dc;background:#174339}
+[data-theme=dark] body :is(.chip.conditional,.chip.flagged){color:#ffd393;background:#48371c}
+[data-theme=dark] body .tabs button:not(.on):hover,[data-theme=dark] .facts tr.fr:hover td,[data-theme=dark] .facts tr.fr.open td,[data-theme=dark] body .dealInbox .files .fileDownload:hover{background:#202020}
+[data-theme=dark] body :is(.measure,.trends section>div>div){background:#292929}
+[data-theme=dark] body :is(.trends section,.pickedFile,.facts tr.detail td){background:#050505}
+[data-theme=dark] body .exposureBox [role=alert]{color:var(--bad)}

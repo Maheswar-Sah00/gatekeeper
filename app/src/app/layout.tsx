@@ -1,15 +1,18 @@
+import "@fontsource-variable/work-sans/index.css";
+import "@fontsource/dm-mono/latin-400.css";
+import "@fontsource/dm-mono/latin-500.css";
 import "./globals.css";
+import "./studio.css";
+import "./theme.css";
 import type { ReactNode } from "react";
 
 export const metadata = { title: "Gatekeeper · IPO Working & IC Note", description: "Every number checked against its page. Two people sign." };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+        <script dangerouslySetInnerHTML={{__html:'try{if(localStorage.getItem("gatekeeper-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}'}}/>
       </head>
       <body>{children}</body>
     </html>

@@ -1,0 +1,50 @@
+body .dealInbox{max-width:1320px;margin:0 auto;padding:0 28px 90px;color:var(--hi);font-size:15px;line-height:1.5}
+.dealInbox section,.sectionTitle{scroll-margin-top:20px}
+.sectionTitle{margin:80px 0 28px}
+.sectionTitle h2,body .dealInbox>section.panel>h2{font:500 clamp(32px,3vw,48px)/1.1 var(--sans);letter-spacing:-.05em;margin:12px 0 30px}
+.dealInbox .dealMeta,.dealInbox .pickedFile,.inboxUpload h2{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dealInbox p{color:var(--muted);margin:6px 0 0;overflow-wrap:anywhere}
+.dealInbox small,.dealInbox .files small{font:13px/1.5 var(--mono);color:var(--muted)}
+.dealInbox .panel{padding:26px;min-width:0;margin:0}
+body .dealInbox>section.panel{margin-top:70px;background:none;border:none;padding:0}
+.dealInbox .panel h2{font-size:22px;font-weight:500;margin:0 0 14px}
+.inboxUpload,.dealGrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:22px}
+.inboxUpload fieldset{display:flex;flex-direction:column;gap:14px}
+.inboxUpload fieldset h2{margin-bottom:0}
+.dealInbox .dropRhp{width:100%;display:grid;justify-items:center;align-content:center;gap:9px;border:1px dashed #c6bdbc;background:linear-gradient(145deg,#e1f6ff,white,#ffe4df);padding:32px 8px;flex:1;cursor:pointer}
+.dropRhp strong{font-weight:500;font-size:20px;letter-spacing:-.025em}
+.dropRhp svg,.dealInbox .files button:hover>span:last-child,.dealInbox a:not(.btn):hover,.dealInbox .intake a{color:var(--amber)}
+.dealInbox .dropRhp:hover,.dealInbox .dragging{border-color:var(--amber);background:#e1f6ff}
+.dealInbox .files .fileDownload{background:white;border:0;border-bottom:1px solid var(--line);padding:12px 0;font-size:16px}
+.dealInbox .files .fileDownload:hover{background:#f8f6f4;filter:none}
+.dealInbox .files button>span:last-child{margin-left:auto;color:var(--muted);font-size:21px}
+.dealInbox .pickedFile{overflow-wrap:anywhere;padding:6px 10px;background:#f5f3f1;margin-bottom:4px}
+.dealInbox .pickedFile button{border:0;background:transparent;color:var(--muted);font-size:20px;cursor:pointer}
+.dealInbox .pickedFile button:hover,.dealInbox [role=alert]{color:var(--bad)}
+.dealInbox .issuerLine,.dealInbox .intake fieldset{display:flex;align-items:end;gap:12px}
+.issuerLine label{flex:1;min-width:0}
+.dealInbox input,.dealInbox select{min-width:0;max-width:100%;font:inherit;padding:10px 12px}
+.issuerLine input{display:block;width:100%;margin-top:6px}
+.dealInbox .btn{min-height:45px}
+.dealGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))}
+.dealInbox article{padding:26px;min-width:0}
+.dealInbox h3{margin:18px 0 0;font-size:25px;letter-spacing:-.035em;font-weight:510;overflow-wrap:anywhere}
+.dealInbox .dealMeta span{color:var(--bad);background:#ffe8e4;padding:4px 10px;font:12px var(--mono)}
+.dealInbox dl{margin:20px 0}
+.dealInbox dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.dealInbox dd{margin:0;text-align:right;color:var(--muted);font:14px var(--mono)}
+.dealInbox .intake{margin-top:24px}
+.dealInbox .intake fieldset{border:0;margin:14px 0;padding:0;flex-wrap:wrap;min-width:0}
+.dealInbox summary{cursor:pointer;font-weight:500}
+@media(max-width:780px){
+ body .dealInbox{padding:0 14px 48px}
+ .dealGrid,.inboxUpload{grid-template-columns:minmax(0,1fr);gap:14px}
+ .dealInbox .panel,.dealInbox article{padding:16px}
+ .sectionTitle{margin-top:48px}
+}
+@media(max-width:480px){
+ .dealInbox .issuerLine{align-items:stretch;flex-direction:column}
+ .dealInbox .btn{width:100%}
+ .dropRhp strong{font-size:16px}
+ .dealInbox .dealMeta{flex-wrap:wrap}
+}

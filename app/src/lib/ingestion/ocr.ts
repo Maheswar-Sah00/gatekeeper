@@ -9,13 +9,15 @@ export interface OcrPage extends SourcePage {
   ocrConfidence: number; // Tesseract's mean word confidence, 0..100
 }
 
-export async function renderPdfPages(filePath: string, pageNumbers: number[], scale = 2.5): Promise<{ page: number; png: Buffer }[]> {
+export async function renderPdfPages(filePath: string|Buffer, pageNumbers: number[], scale = 2.5): Promise<{ page: number; png: Buffer }[]> {
   const mupdf = await import("mupdf");
-  const doc = mupdf.Document.openDocument(fs.readFileSync(filePath), "application/pdf");
+  const doc = mupdf.Document.openDocument(typeof filePath==="string"?fs.readFileSync(filePath):filePath, "application/pdf");
   const out: { page: number; png: Buffer }[] = [];
   for (const n of pageNumbers) {
     const page = doc.loadPage(n - 1);
-    const pix = page.toPixmap(mupdf.Matrix.scale(scale, scale), mupdf.ColorSpace.DeviceRGB, false, true);
+    const [x,y,right,bottom]=page.getBounds();
+    const zoom=Math.min(scale,2500/Math.max(right-x,bottom-y));
+    const pix = page.toPixmap(mupdf.Matrix.scale(zoom, zoom), mupdf.ColorSpace.DeviceRGB, false, true);
     out.push({ page: n, png: Buffer.from(pix.asPNG()) });
     pix.destroy();
     page.destroy();

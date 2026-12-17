@@ -10,6 +10,6 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export default {
   outputFileTracingRoot: here,
   devIndicators: false,
-  serverExternalPackages: ["pdf-parse", "exceljs", "mupdf", "tesseract.js"],
+  serverExternalPackages: ["fast-formula-parser", "pdf-parse", "exceljs", "mupdf", "tesseract.js"],
   ...(demo ? { output: "export", basePath, trailingSlash: true, images: { unoptimized: true } } : {}),
 };

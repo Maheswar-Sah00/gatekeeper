@@ -1,3 +1,4 @@
+import {access} from "@/lib/access";
 // POST audio (webm/ogg from the browser mic) → transcript. Deepgram (YC W16) Nova-3, language "multi"
 // handles English, Hindi and code-switched Hinglish. The text lands in the rationale box for the reviewer
 // to edit; it is never submitted on its own.
@@ -6,6 +7,9 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 
 export async function POST(req: Request) {
+  const identity=access(req,"write");
+  if(identity instanceof Response)return identity;
+
   const key = process.env.DEEPGRAM_API_KEY;
   if (!key) return NextResponse.json({ error: "Dictation is off: DEEPGRAM_API_KEY is not set." }, { status: 503 });
   const audio = Buffer.from(await req.arrayBuffer());

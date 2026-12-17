@@ -73,3 +73,7 @@ describe("assemble — failed checks become exceptions that block the gate", () 
     ]);
   });
 });
+
+it("does not validate a rounded near miss against a different printed amount",()=>{
+  expect(checkCitation(pages,{...base,quote:"Price Band: ₹665",numeric_value:665.32})).toBe("value_not_in_quote");
+});

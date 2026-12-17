@@ -1,0 +1,378 @@
+[
+  {
+    "issuer": "Tonbo Imaging India Limited",
+    "asOf": "2026-10-14",
+    "hash": "ff254e0d59e395055f6c7452934770ed99361447e5c5dad5409d63554f7e2142",
+    "owner": "Tonbo Imaging India Limited",
+    "name": "Tonbo Imaging India Limited · BSE anchor letter",
+    "pages": 7,
+    "ingestedAt": "2026-12-15T16:25:14.456Z",
+    "method": "BSE filing · PDF text",
+    "url": "https://www.bseindia.com/downloads/UploadDocs/Notices/Attach/AnchorIntimationLetter%24043bc1d8-35cb-4a88-aa42-389c8342f730.pdf",
+    "book": {
+      "totalShares": 3648013,
+      "price": 700,
+      "rows": [
+        {
+          "name": "SBI INFRASTRUCTURE FUND",
+          "shares": 249690,
+          "page": 1
+        },
+        {
+          "name": "ICICI PRUDENTIAL SMALLCAP FUND",
+          "shares": 249690,
+          "page": 1
+        },
+        {
+          "name": "HDFC MUTUAL FUND - HDFC DEFENCE FUND",
+          "shares": 136206,
+          "page": 1
+        },
+        {
+          "name": "HDFC MUTUAL FUND - HDFC CONSERVATIVE HYBRID FUND",
+          "shares": 56742,
+          "page": 1
+        },
+        {
+          "name": "HDFC MUTUAL FUND - HDFC INNOVATION FUND",
+          "shares": 56742,
+          "page": 1
+        },
+        {
+          "name": "KOTAK MAHINDRA TRUSTEE CO LTD A/C KOTAK SERVICES FUND",
+          "shares": 87402,
+          "page": 1
+        },
+        {
+          "name": "KOTAK INFRASTRUCTURE & ECONOMIC REFORM FUND",
+          "shares": 81123,
+          "page": 1
+        },
+        {
+          "name": "KOTAK MAHINDRA TRUSTEE CO LTD A/C KOTAK MANUFACTURE IN INDIA FUND",
+          "shares": 81123,
+          "page": 1
+        },
+        {
+          "name": "NIPPON LIFE INDIA TRUSTEE LTD - A/C NIPPON POWER & INFRA FUND",
+          "shares": 124845,
+          "page": 1
+        },
+        {
+          "name": "NIPPON LIFE INDIA TRUSTEE LTD - A/C NIPPON INDIA VALUE FUND",
+          "shares": 124845,
+          "page": 2
+        },
+        {
+          "name": "ARANDA INVESTMENTS PTE. LTD.",
+          "shares": 249690,
+          "page": 2
+        },
+        {
+          "name": "GOLDMAN SACHS FUNDS - GOLDMAN SACHS INDIA EQUITY PORTFOLIO",
+          "shares": 249690,
+          "page": 2
+        },
+        {
+          "name": "WHITEOAK CAPITAL EQUITY TRUST - WHITEOAK CAPITAL EQUITY FUND II",
+          "shares": 157143,
+          "page": 2
+        },
+        {
+          "name": "ASHOKA INDIA EQUITY INVESTMENT TRUST PLC",
+          "shares": 71442,
+          "page": 2
+        },
+        {
+          "name": "BLACKROCK GLOBAL FUNDS - INDIA FUND",
+          "shares": 157143,
+          "page": 2
+        },
+        {
+          "name": "PUBLIC SECTOR PENSION INVESTMENT BOARD - IIFL ASSET MANAGEMENT LIMITED",
+          "shares": 157143,
+          "page": 2
+        },
+        {
+          "name": "ADITYA BIRLA SUN LIFE MUTUAL FUND - ADITYA BIRLA SUN LIFE INFRASTRUCTURE FUND",
+          "shares": 142863,
+          "page": 2
+        },
+        {
+          "name": "ADITYA BIRLA SUN LIFE MUTUAL FUND - APEX EQUITY LONG - SHORT FUND",
+          "shares": 3570,
+          "page": 2
+        },
+        {
+          "name": "ADITYA BIRLA SUN LIFE MUTUAL FUND - APEX EQUITY EX - TOP 100 LONG - SHORT FUND",
+          "shares": 3570,
+          "page": 2
+        },
+        {
+          "name": "ADITYA BIRLA SUN LIFE MUTUAL FUND - APEX HYBRID LONG - SHORT FUND",
+          "shares": 7140,
+          "page": 2
+        },
+        {
+          "name": "AXIS MUTUAL FUND TRUSTEE LIMITED A/C AXIS MUTUAL FUND A/C AXIS INDIA MANUFACTURING FUND",
+          "shares": 115248,
+          "page": 2
+        },
+        {
+          "name": "AXIS MUTUAL FUND TRUSTEE LIMITED A/C AXIS MUTUAL FUND A/C AXIS INNOVATION FUND",
+          "shares": 26187,
+          "page": 2
+        },
+        {
+          "name": "AXIS MUTUAL FUND TRUSTEE LIMITED A/C AXIS MUTUAL FUND A/C AXIS EQUITY SAVINGS FUND",
+          "shares": 15708,
+          "page": 2
+        },
+        {
+          "name": "ALTIVA HYBRID LONG - SHORT FUND",
+          "shares": 100002,
+          "page": 3
+        },
+        {
+          "name": "ALTIVA EQUITY EX - TOP 100 LONG - SHORT FUND",
+          "shares": 57141,
+          "page": 3
+        },
+        {
+          "name": "MIRAE ASSET INFRASTRUCTURE FUND",
+          "shares": 85722,
+          "page": 3
+        },
+        {
+          "name": "MIRAE ASSET MULTI ASSET ALLOCATION FUND",
+          "shares": 71421,
+          "page": 3
+        },
+        {
+          "name": "HELIOS INDIA EMERGING STAR FUND",
+          "shares": 71463,
+          "page": 3
+        },
+        {
+          "name": "HELIOS BALANCED ADVANTAGE FUND",
+          "shares": 28560,
+          "page": 3
+        },
+        {
+          "name": "HELIOS SMALL CAP FUND",
+          "shares": 57120,
+          "page": 3
+        },
+        {
+          "name": "TITANIUM HYBRID LONG - SHORT FUND",
+          "shares": 71463,
+          "page": 3
+        },
+        {
+          "name": "CANARA ROBECO MUTUAL FUND A/C CANARA ROBECO VALUE FUND",
+          "shares": 71442,
+          "page": 3
+        },
+        {
+          "name": "HDFC LIFE INSURANCE COMPANY LIMITED",
+          "shares": 71484,
+          "page": 3
+        },
+        {
+          "name": "AXIS MAX LIFE INSURANCE LIMITED A/C - ULGF00217/04/06GRATBALANC104 - GROUP GRATUITY BALANCED FUND",
+          "shares": 10102,
+          "page": 3
+        },
+        {
+          "name": "AXIS MAX LIFE INSURANCE LTD A/C UAIGF - RISING INDIA MANUFACTURING FUND",
+          "shares": 18766,
+          "page": 3
+        },
+        {
+          "name": "AXIS MAX LIFE INSURANCE LIMITED A/C - ULIF00625/11/05PENSBALANC104 - PENSION BALANCED FUND",
+          "shares": 3613,
+          "page": 3
+        },
+        {
+          "name": "AXIS MAX LIFE INSURANCE LIMITED A/C - ULIF00525/11/05PENSGROWTH104 - PENSION GROWTH FUND",
+          "shares": 14429,
+          "page": 3
+        },
+        {
+          "name": "AXIS MAX LIFE INSURANCE LIMITED PENSION PRESERVER FUND(ULIF01815/02/13PENSPRESER10 4)",
+          "shares": 1439,
+          "page": 3
+        },
+        {
+          "name": "AXIS MAX LIFE INSURANCE LIMITED A/C - ULIF01425/03/08LIFEDYNOPP104 - DYNAMIC OPPORTUNITIES FUND",
+          "shares": 23093,
+          "page": 4
+        },
+        {
+          "name": "KOTAK MAHINDRA LIFE INSURANCE COMPANY LTD.",
+          "shares": 71442,
+          "page": 4
+        },
+        {
+          "name": "TATA AIA LIFE INSURANCE COMPANY LIMITED A/C FLEXI GROWTH FD II (ULIF 074 02/05/24 FG2 110)",
+          "shares": 71442,
+          "page": 4
+        },
+        {
+          "name": "THE PRUDENTIAL ASSURANCE COMPANY LIMITED",
+          "shares": 71463,
+          "page": 4
+        },
+        {
+          "name": "ALLIANZ GLOBAL INVESTORS FUND - ALLIANZ INDIA EQUITY",
+          "shares": 71461,
+          "page": 4
+        }
+      ],
+      "mutualFundShares": 2105565
+    }
+  },
+  {
+    "issuer": "Milestone Gears Limited",
+    "asOf": "2026-12-07",
+    "hash": "4c91c029ab32f017989f9652f9ff208cb73271b1a0e533522d1e7e57b9fe260f",
+    "owner": "Milestone Gears Limited",
+    "name": "Milestone Gears Limited · BSE anchor letter",
+    "pages": 4,
+    "ingestedAt": "2026-12-15T16:25:43.156Z",
+    "method": "BSE filing · PDF text",
+    "url": "https://www.bseindia.com/downloads/UploadDocs/Notices/Attach/Anchor_Intimation%24a879169b-df42-4cdc-9739-b374f2d7fa3b.pdf",
+    "book": {
+      "totalShares": 13175673,
+      "price": 222,
+      "rows": [
+        {
+          "name": "KOTAK SMALL CAP FUND",
+          "shares": 2702847,
+          "page": 1
+        },
+        {
+          "name": "KOTAK FUNDS - INDIA MIDCAP FUND",
+          "shares": 1576577,
+          "page": 1
+        },
+        {
+          "name": "ADITYA BIRLA SUN LIFE MUTUAL FUND - ADITYA BIRLA SUN LIFE TRANSPORTATION AND LOGISTICS FUND",
+          "shares": 1126136,
+          "page": 1
+        },
+        {
+          "name": "AXIS MAX LIFE INSURANCE LIMITED",
+          "shares": 227800,
+          "page": 1
+        },
+        {
+          "name": "AXIS MAX LIFE INSURANCE LIMITED A/C - ULGF00117/04/06GRATGROWTH104 - GROUP GRATUITY GROWTH FUND",
+          "shares": 22512,
+          "page": 1
+        },
+        {
+          "name": "AXIS MAX LIFE INSURANCE LIMITED A/C - ULGF00217/04/06GRATBALANC104 - GROUP GRATUITY BALANCED FUND",
+          "shares": 19430,
+          "page": 1
+        },
+        {
+          "name": "AXIS MAX LIFE INSURANCE LIMITED A/C - ULIF00225/06/04LIFEBALANC104 - BALANCED FUND",
+          "shares": 274700,
+          "page": 1
+        },
+        {
+          "name": "AXIS MAX LIFE INSURANCE LIMITED A/C - ULIF00525/11/05PENSGROWTH104 - PENSION GROWTH FUND",
+          "shares": 49580,
+          "page": 1
+        },
+        {
+          "name": "AXIS MAX LIFE INSURANCE LIMITED A/C SMART INNOVATION FUND",
+          "shares": 90115,
+          "page": 1
+        },
+        {
+          "name": "AXIS MAX LIFE INSURANCE LIMITED A/C UEGFH - HIGH GROWTH FUND II",
+          "shares": 274700,
+          "page": 1
+        },
+        {
+          "name": "AXIS MAX LIFE INSURANCE LIMITED A/C UHG2S - INDIA CONSUMPTION OPPORTUNITIES FUND",
+          "shares": 36716,
+          "page": 1
+        },
+        {
+          "name": "AXIS MAX LIFE INSURANCE LTD A/C UAIGF - RISING INDIA MANUFACTURING FUND",
+          "shares": 112560,
+          "page": 2
+        },
+        {
+          "name": "AXIS MAX LIFE INSURANCE LTD A/C UFCPF - FLEXI CAP FUND",
+          "shares": 18023,
+          "page": 2
+        },
+        {
+          "name": "BANK OF INDIA MANUFACTURING & INFRASTRUCTURE FUND",
+          "shares": 292790,
+          "page": 2
+        },
+        {
+          "name": "BANK OF INDIA MID CAP FUND",
+          "shares": 270278,
+          "page": 2
+        },
+        {
+          "name": "CLARUS CAPITAL I",
+          "shares": 1126136,
+          "page": 2
+        },
+        {
+          "name": "EDELWEISS LIFE INSURANCE COMPANY LIMITED",
+          "shares": 337674,
+          "page": 2
+        },
+        {
+          "name": "GROWW MUTUAL FUND - GROWW SMALL CAP FUND",
+          "shares": 563068,
+          "page": 2
+        },
+        {
+          "name": "INVESCO INDIA MANUFACTURING FUND",
+          "shares": 1126136,
+          "page": 2
+        },
+        {
+          "name": "JM FINANCIAL MUTUAL FUND - JM FLEXI CAP FUND",
+          "shares": 900882,
+          "page": 2
+        },
+        {
+          "name": "JM FINANCIAL MUTUAL FUND - JM SMALL CAP FUND",
+          "shares": 225254,
+          "page": 2
+        },
+        {
+          "name": "KOTAK MAHINDRA LIFE INSURANCE COMPANY LTD.",
+          "shares": 1013576,
+          "page": 2
+        },
+        {
+          "name": "SOCIETE GENERALE - ODI",
+          "shares": 337675,
+          "page": 2
+        },
+        {
+          "name": "TRUSTMF LARGE & MID CAP FUND",
+          "shares": 180230,
+          "page": 2
+        },
+        {
+          "name": "TRUSTMF MID CAP FUND",
+          "shares": 270278,
+          "page": 2
+        }
+      ],
+      "mutualFundShares": 7657899
+    }
+  }
+]

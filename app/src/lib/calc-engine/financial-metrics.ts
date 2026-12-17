@@ -15,7 +15,7 @@ function record(
   compute: () => number
 ): CalculatedMetricRecord {
   // Reject non-finite inputs up front — never compute on a fabricated/missing number.
-  const missing = Object.entries(inputs).filter(([, v]) => v == null || Number.isNaN(v));
+  const missing = Object.entries(inputs).filter(([, v]) => !Number.isFinite(v));
   if (missing.length > 0) {
     return {
       metric,
@@ -27,6 +27,9 @@ function record(
       exceptionStatus: "insufficient_inputs",
     };
   }
+  // All ratio operations in this module use the second operand as denominator.
+  const denominator = Object.values(inputs)[1]!;
+  if (denominator < 0) return {metric, result:null, formula, inputs, period, unit, exceptionStatus:"negative_denominator"};
   try {
     const result = compute();
     if (!Number.isFinite(result)) {

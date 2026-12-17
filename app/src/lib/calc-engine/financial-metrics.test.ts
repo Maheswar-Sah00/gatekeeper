@@ -23,12 +23,12 @@ describe("financial metrics — deterministic, formula-transparent", () => {
 
   it("flags a negative-equity denominator on debt-to-equity", () => {
     const m = debtToEquity(100, -20, "FY25");
-    expect(m.exceptionStatus).toBe("division_by_zero");
+    expect(m.exceptionStatus).toBe("negative_denominator");
   });
 
   it("flags P/E as non-comparable when earnings are negative", () => {
     const m = peRatio(2850, -10, "FY25");
-    expect(m.exceptionStatus).toBe("division_by_zero");
+    expect(m.exceptionStatus).toBe("negative_denominator");
   });
 
   it("flags EV/EBITDA as non-comparable when EBITDA is zero", () => {

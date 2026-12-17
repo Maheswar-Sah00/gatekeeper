@@ -1,8 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { runMandatoryPolicyChecks, canGenerateFinalNote, type IssuerFinancials, type ExposureLimits } from "./policy-rules";
+import { normaliseOutlook, runMandatoryPolicyChecks, canGenerateFinalNote, type IssuerFinancials, type ExposureLimits } from "./policy-rules";
 
 const passingIssuer: IssuerFinancials = {
-  creditRating: "BBB-",
+  creditRating: "BBB-", creditOutlook: "stable",
   postIssueMarketCapCr: 2850, // Tonbo-scale, illustrative
   profitableLastThreeYears: true,
   postIssueFreeFloatPct: 12,
@@ -63,14 +63,67 @@ describe("canGenerateFinalNote", () => {
 
   it("blocks generation while any policy check needs manual review", () => {
     const results = runMandatoryPolicyChecks({ ...passingIssuer, creditRating: null }, passingLimits);
-    const gate = canGenerateFinalNote(results, 0);
+    const gate = canGenerateFinalNote(results, 0, { chainBrokenAt: null, simulated: true });
     expect(gate.canGenerate).toBe(false);
     expect(gate.reason).toContain("manual review");
   });
 
   it("opens the gate once every exception is resolved and every check is determinate", () => {
     const results = runMandatoryPolicyChecks(passingIssuer, passingLimits);
-    const gate = canGenerateFinalNote(results, 0);
+    const gate = canGenerateFinalNote(results, 0, { chainBrokenAt: null, simulated: true });
     expect(gate.canGenerate).toBe(true);
+  });
+});
+
+describe("UC2 screening safeguards", () => {
+  const demo = { chainBrokenAt: null, simulated: true };
+  const run = (patch: Partial<IssuerFinancials> = {}, limits: Partial<ExposureLimits> = {}) =>
+    runMandatoryPolicyChecks({ ...passingIssuer, ...patch }, { ...passingLimits, ...limits });
+
+  it("requires an explicit unambiguous stable outlook", () => {
+    expect(normaliseOutlook("CARE A-; Stable")).toBe("stable");
+    expect(normaliseOutlook("BBB-; watch, previously Stable")).toBeNull();
+    expect(normaliseOutlook("AAA; Negative (previously Stable)")).toBeNull();
+    expect(run({ creditOutlook: null })[0]?.status).toBe("manual_review");
+    expect(run({ creditOutlook: "positive" })[0]?.status).toBe("manual_review");
+    expect(run({ creditRating: "BB+" })[0]?.status).toBe("fail");
+  });
+
+  it("blocks every failed check including strict ownership and unrounded market cap", () => {
+    for (const patch of [
+      { bankHoldingPct: 1 }, { postIssueMarketCapCr: 1999.99999 }, { postIssueFreeFloatPct: 9.999999 },
+      { industryGroupAllotmentCr: 50.01 }, { profitableLastThreeYears: false },
+    ]) {
+      const gate = canGenerateFinalNote(run(patch), 0, demo);
+      expect(gate.canGenerate).toBe(false);
+      expect(gate.reason).toContain("breach");
+    }
+  });
+
+  it("defers the stop-loss only at the pre-bid stage", () => {
+    const rows = run({ phase: "pre_bid", acquisitionPriceRs: null, currentPriceRs: null });
+    expect(rows[6]?.status).toBe("conditional");
+    expect(canGenerateFinalNote(rows, 0, demo).canGenerate).toBe(true);
+    expect(run({ phase: "post_acquisition", currentPriceRs: null })[6]?.status).toBe("manual_review");
+    expect(run({ acquisitionPriceRs: 0 })[6]?.status).toBe("manual_review");
+    expect(run({ currentPriceRs: 665 })[6]?.status).toBe("manual_review");
+    expect(run({ currentPriceRs: 664.99 })[6]?.status).toBe("fail");
+    expect(run({ currentPriceRs: 665.01 })[6]?.status).toBe("pass");
+  });
+
+  it("rejects invalid figures, incomplete checks and exhausted limits", () => {
+    expect(run({ bankHoldingPct: -1 })[4]?.status).toBe("manual_review");
+    expect(run({ postIssueFreeFloatPct: 101 })[3]?.status).toBe("manual_review");
+    expect(run({}, { annualUtilisedCr: NaN })[8]?.status).toBe("manual_review");
+    expect(canGenerateFinalNote(run({}, { issuerUtilisedCr: 100 }), 0, demo).canGenerate).toBe(false);
+    expect(canGenerateFinalNote(run().slice(1), 0, demo).canGenerate).toBe(false);
+    expect(canGenerateFinalNote([], 0, demo).canGenerate).toBe(false);
+  });
+
+  it("never clears a real case from brief-only rules or a broken audit chain", () => {
+    expect(run().every(r => r.policyClause.includes("policy unverified"))).toBe(true);
+    expect(canGenerateFinalNote(run(), 0).canGenerate).toBe(false);
+    expect(canGenerateFinalNote(run(), 0, { ...demo, simulated: false }).canGenerate).toBe(false);
+    expect(canGenerateFinalNote(run(), 0, { ...demo, chainBrokenAt: 1 }).reason).toContain("tampered");
   });
 });

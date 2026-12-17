@@ -1,17 +1,25 @@
+import {acceptExample} from "@/lib/ingestion/evidence";
 // One client API for the reviewer screen. Normally it calls the Next.js server (/api/*). In the public demo
 // (NEXT_PUBLIC_DEMO=1, a static GitHub Pages build) the same case rules run in the browser on the saved Tonbo
 // run: gate, resolve, maker-checker approve and the hash-chained audit log are the identical code, state is
 // kept in localStorage, and the RHP pages were rendered ahead of time.
-import { approve, gate, metricsFor, resolveException, ReviewError, type CaseState } from "../case/case";
+import { saveMarket, saveScenario, approve, gate, metricsFor, resolveException, ReviewError, type CaseState } from "../case/case";
 import { riskChecklist } from "../case/risk-checklist";
 
 export const DEMO = process.env.NEXT_PUBLIC_DEMO === "1";
+export function caseUrl(url:string){
+ if(typeof window==="undefined"||DEMO)return url;
+ const q=new URLSearchParams(window.location.search);
+ if(q.has("case"))return url+(url.includes("?")?"&":"?")+"case="+encodeURIComponent(q.get("case")!);
+ if(new URLSearchParams(window.location.search).get("issuer")!=="milestone")return url;
+ return url+(url.includes("?")?"&":"?")+"issuer=milestone";
+}
 export const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export type Tools = { claude: boolean; mastra: boolean; exa: boolean; firecrawl: boolean; deepgram: boolean; langfuse: boolean; resend: boolean };
 export type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 
-const KEY = "gatekeeper-demo-case";
+const KEY = "gatekeeper-demo-case-v2";
 const DEMO_TOOLS: Tools = { claude: true, mastra: true, exa: false, firecrawl: false, deepgram: false, langfuse: false, resend: false };
 
 function view(s: CaseState) {
@@ -42,15 +50,15 @@ function advance(s: CaseState): CaseState {
 }
 
 export async function getCase() {
-  if (!DEMO) return (await fetch("/api/case")).json();
+  if (!DEMO) return (await fetch(caseUrl("/api/case"))).json();
   const saved = localStorage.getItem(KEY);
   const s = saved ? (JSON.parse(saved) as CaseState) : await seed();
   return view(s);
 }
 
-export async function postCase(body: { action: string; id?: string; reviewer?: string; value?: string; rationale?: string; recommendation?: string }): Promise<Result<ReturnType<typeof view>>> {
+export async function postCase(body: { action: string; data?:unknown; locator?:string; revision?:string; id?: string; reviewer?: string; value?: string; rationale?: string; recommendation?: string }): Promise<Result<ReturnType<typeof view>>> {
   if (!DEMO) {
-    const r = await fetch("/api/case", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    const r = await fetch(caseUrl("/api/case"), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
     const j = await r.json();
     return r.ok ? { ok: true, data: j } : { ok: false, error: j.error };
   }
@@ -59,7 +67,11 @@ export async function postCase(body: { action: string; id?: string; reviewer?: s
     if (body.action === "reset") { localStorage.removeItem(KEY); s = await seed(); }
     else {
       s = (await getCase()).case as CaseState;
-      if (body.action === "resolve") s = resolveException(s, body.id ?? "", body.reviewer ?? "", body.value ?? "", body.rationale ?? "");
+      if (body.revision !== s.audit.at(-1)?.hash) throw new ReviewError("Case changed. Refresh before editing.");
+      if(body.action==="evidence")s=acceptExample(s,body.data,body.reviewer??"",body.rationale??"");
+    else if (body.action === "scenario") s=saveScenario(s,body.data,body.reviewer??"");
+      else if (body.action === "market") s=saveMarket(s,body.data,body.reviewer??"");
+      else if (body.action === "resolve") s = resolveException(s, body.id ?? "", body.reviewer ?? "", body.value ?? "", body.rationale ?? "", undefined, body.locator);
       else if (body.action === "approve") s = approve(s, body.reviewer ?? "", body.recommendation ?? "");
       s = advance(s);
       localStorage.setItem(KEY, JSON.stringify(s));
@@ -72,18 +84,9 @@ export async function postCase(body: { action: string; id?: string; reviewer?: s
 }
 
 export async function getSource(key: string): Promise<Result<{ field: string; page: number; quote: string | null; matched: string; boxes: { x: number; y: number; w: number; h: number }[]; image: string }>> {
-  const r = await fetch(DEMO ? `${BASE}/demo/source/${encodeURIComponent(key)}.json` : `/api/source?key=${encodeURIComponent(key)}`);
+  const r = await fetch(DEMO ? `${BASE}/demo/source/${encodeURIComponent(key)}.json` : caseUrl(`/api/source?key=${encodeURIComponent(key)}`));
   if (!r.ok) return { ok: false, error: DEMO ? "No page is cited for this fact." : (await r.json()).error };
   const j = await r.json();
   if (DEMO) j.image = `${BASE}/demo/pages/p${j.page}.jpg`;
   return { ok: true, data: j };
-}
-
-/** Download link for an output. In the demo, Excel and Word are the files generated from the same run. */
-export function fileHref(kind: "working" | "note" | "audit", s: CaseState): string {
-  if (!DEMO) return `/api/case/export?kind=${kind}`;
-  const stage = s.approval ? "approved" : "draft";
-  if (kind === "working") return `${BASE}/demo/files/IPO_Working_${stage}.xlsx`;
-  if (kind === "note") return `${BASE}/demo/files/IC_Note_${stage}.docx`;
-  return `data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify({ chainIntact: gate(s).chainBrokenAt === null, events: s.audit }, null, 2))}`;
 }

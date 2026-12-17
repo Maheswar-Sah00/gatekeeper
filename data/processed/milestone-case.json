@@ -1,0 +1,572 @@
+{
+  "issuerName": "Milestone Gears Limited",
+  "sourceFile": "Milestone_RHP.pdf",
+  "isSample": false,
+  "fields": [
+    {
+      "key": "issuer_name",
+      "quote": "MILESTONE GEARS LIMITED",
+      "record": {
+        "fieldName": "Issuer name",
+        "value": "Milestone Gears Limited",
+        "unit": null,
+        "period": "IPO",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.1",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "issue_type",
+      "quote": "Fresh Issue and Offer for Sale",
+      "record": {
+        "fieldName": "Issue type (fresh / OFS / both)",
+        "value": "Fresh Issue and Offer for Sale",
+        "unit": null,
+        "period": "IPO",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.1",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "fresh_amount_mn",
+      "quote": "Offer of Equity Shares (1 ) (2) Up to [●] Equity Shares of face value of ₹2 each aggregating up to ₹ 9 , 750 .00 million of which : (i) Fresh Issue (1) Up to [●] Equity Shares of face value of ₹2 each aggregating up to ₹ 8,000.00 million (ii) Offer for Sale (2) Up to [●] Equity Shares of face value of ₹2 each aggregating up to ₹ 1 , 750 . 0 0 million",
+      "record": {
+        "fieldName": "Fresh issue ceiling",
+        "value": 8000,
+        "unit": "₹ million",
+        "period": "IPO",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.81",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "ofs_amount_mn",
+      "quote": "Offer of Equity Shares (1 ) (2) Up to [●] Equity Shares of face value of ₹2 each aggregating up to ₹ 9 , 750 .00 million of which : (i) Fresh Issue (1) Up to [●] Equity Shares of face value of ₹2 each aggregating up to ₹ 8,000.00 million (ii) Offer for Sale (2) Up to [●] Equity Shares of face value of ₹2 each aggregating up to ₹ 1 , 750 . 0 0 million",
+      "record": {
+        "fieldName": "OFS ceiling",
+        "value": 1750,
+        "unit": "₹ million",
+        "period": "IPO",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.81",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "face_value",
+      "quote": "face value of ₹2 each",
+      "record": {
+        "fieldName": "Face value per share",
+        "value": 2,
+        "unit": "₹/share",
+        "period": "IPO",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.81",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "pre_issue_shares",
+      "quote": "Equity Shares outstanding prior to the Offer (as at the date of this Red Herring Prospectus) 90,000,000 Equity Shares",
+      "record": {
+        "fieldName": "Pre-offer paid-up equity shares",
+        "value": 90000000,
+        "unit": "shares",
+        "period": "IPO",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.81",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "anchor_bid_date",
+      "quote": "DECEMBER 7, 2026",
+      "record": {
+        "fieldName": "Anchor investor bidding date",
+        "value": "DECEMBER 7, 2026",
+        "unit": null,
+        "period": "IPO",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.2",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "bid_open_date",
+      "quote": "DECEMBER 8, 2026",
+      "record": {
+        "fieldName": "Bid/offer opening date",
+        "value": "DECEMBER 8, 2026",
+        "unit": null,
+        "period": "IPO",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.2",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "bid_close_date",
+      "quote": "DECEMBER 10, 2026",
+      "record": {
+        "fieldName": "Bid/offer closing date",
+        "value": "DECEMBER 10, 2026",
+        "unit": null,
+        "period": "IPO",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.2",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "book_running_lead_managers",
+      "quote": "JM Financial Limited Prachee Dhuri E - mail : Milestonegears.ipo@jmfl.com Telephone : +91 22 6630 3030 Axis Capital Limited Sanaea Sumondy E - mail: Milestonegears.ipo@axiscap.in Telephone: +91 22 4325 2183 Motilal Oswal Investment Advisors Limited",
+      "record": {
+        "fieldName": "Book running lead managers",
+        "value": "JM Financial Limited, Axis Capital Limited, Motilal Oswal Investment Advisors Limited",
+        "unit": null,
+        "period": "IPO",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.2",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "registrar",
+      "quote": "KFin Technologies Limited",
+      "record": {
+        "fieldName": "Registrar to the offer",
+        "value": "KFin Technologies Limited",
+        "unit": null,
+        "period": "IPO",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.2",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "stub_period",
+      "quote": "Three months ended June 30, 2026 Three months ended June 30, 2025 Fiscal 2026 Fiscal 2025 Fiscal 2024",
+      "record": {
+        "fieldName": "Latest stub (interim) period in the restated statements",
+        "value": "Three months ended June 30, 2026",
+        "unit": null,
+        "period": "Q1 FY2027",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.413",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "pat_stub_mn",
+      "quote": "Restated profit for the period/year (I) 166.04 93.61 335.07 220.64 67.20 ",
+      "record": {
+        "fieldName": "Restated profit/(loss), latest stub period (negative if a loss)",
+        "value": 166.04,
+        "unit": "₹ million",
+        "period": "Q1 FY2027",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.413",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "pat_fy_latest_mn",
+      "quote": "Restated profit for the period/year (I) 166.04 93.61 335.07 220.64 67.20 ",
+      "record": {
+        "fieldName": "Restated profit after tax, latest full FY",
+        "value": 335.07,
+        "unit": "₹ million",
+        "period": "FY2026",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.413",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "pat_fy_prior_mn",
+      "quote": "Restated profit for the period/year (I) 166.04 93.61 335.07 220.64 67.20 ",
+      "record": {
+        "fieldName": "Restated profit after tax, prior FY",
+        "value": 220.64,
+        "unit": "₹ million",
+        "period": "FY2025",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.413",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "pat_fy_prior2_mn",
+      "quote": "Restated profit for the period/year (I) 166.04 93.61 335.07 220.64 67.20 ",
+      "record": {
+        "fieldName": "Restated profit after tax, two FYs back",
+        "value": 67.2,
+        "unit": "₹ million",
+        "period": "FY2024",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.413",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "revenue_fy_latest_mn",
+      "quote": "Revenue from operations (B) 2,291.18 1,680.34 7,281.02 5,301.69 5,333.24 ",
+      "record": {
+        "fieldName": "Revenue from operations, latest full FY",
+        "value": 7281.02,
+        "unit": "₹ million",
+        "period": "FY2026",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.413",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "revenue_fy_prior_mn",
+      "quote": "Revenue from operations (B) 2,291.18 1,680.34 7,281.02 5,301.69 5,333.24 ",
+      "record": {
+        "fieldName": "Revenue from operations, prior FY",
+        "value": 5301.69,
+        "unit": "₹ million",
+        "period": "FY2025",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.413",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "ebitda_fy_latest_mn",
+      "quote": "EBITDA (A = I+II+III+IV) 502.3 2 317.67 1389.61 963.05 705.62 ",
+      "record": {
+        "fieldName": "EBITDA, latest full FY",
+        "value": 1389.61,
+        "unit": "₹ million",
+        "period": "FY2026",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.413",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "net_worth_mn",
+      "quote": "Net worth (B) 1,768.35 1,355.68 1 , 602.05 1,262.64 1,040.98 ",
+      "record": {
+        "fieldName": "Net worth, latest FY",
+        "value": 1602.05,
+        "unit": "₹ million",
+        "period": "FY2026",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.413",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "total_borrowings_mn",
+      "quote": "Our total borrowings were ₹ 4,736.77 million as on June 30, 2026, compared to ₹ 4,417.98 million as of March 31, 2026",
+      "record": {
+        "fieldName": "Total borrowings, latest FY",
+        "value": 4417.98,
+        "unit": "₹ million",
+        "period": "FY2026",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.426",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "promoter_holding_pre_pct",
+      "quote": "Promoter and Promoter Group 6 82,497,000 - - 82,497,000 91.66",
+      "record": {
+        "fieldName": "Promoter & group holding pre-offer",
+        "value": 91.66,
+        "unit": "%",
+        "period": "RHP date · see addendum",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.116",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "top_customer_pct_stub",
+      "quote": "Revenue from the single largest customer* 397.21 18.67% 286.90 18.23% 1,145.47 16.98% 848.81 17.50% 763.23 15.52% ",
+      "record": {
+        "fieldName": "Largest customer · product sales Q1 FY2027",
+        "value": 18.67,
+        "unit": "%",
+        "period": "Q1 FY2027 · product sales",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.26",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "top_customer_concentration_pct",
+      "quote": "Revenue from the single largest customer* 397.21 18.67% 286.90 18.23% 1,145.47 16.98% 848.81 17.50% 763.23 15.52% ",
+      "record": {
+        "fieldName": "Largest customer · product sales FY2026",
+        "value": 16.98,
+        "unit": "%",
+        "period": "FY2026 · product sales",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.26",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "top_customer_pct_fy_prior",
+      "quote": "Revenue from the single largest customer* 397.21 18.67% 286.90 18.23% 1,145.47 16.98% 848.81 17.50% 763.23 15.52% ",
+      "record": {
+        "fieldName": "Largest customer · product sales FY2025",
+        "value": 17.5,
+        "unit": "%",
+        "period": "FY2025 · product sales",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.26",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "credit_rating",
+      "quote": "IVR A - for long term facilities and IVR A2+ for short term facilities on December 31, 2025",
+      "record": {
+        "fieldName": "Issuer credit rating and outlook",
+        "value": "IVR A - for long term facilities and IVR A2+ for short term facilities on December 31, 2025",
+        "unit": null,
+        "period": "2025-12-31 · historical, outlook absent",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.123",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "objects_of_issue",
+      "quote": "1. Repayment/ prepayment, in full or in part, of certain outstanding borrowings and accrued interest thereon availed by our Company; 2. Financing the capital expenditure requirements in relation to setting up of a new manufacturing facility at Mohal Bated, Tehsil Baddi, District Solan, Himachal Pradesh (the “ Proposed Greenfield Project ”) ; and 3. General corporate purposes.",
+      "record": {
+        "fieldName": "Objects of the offer",
+        "value": "1. Repayment/ prepayment, in full or in part, of certain outstanding borrowings and accrued interest thereon availed by our Company; 2. Financing the capital expenditure requirements in relation to setting up of a new manufacturing facility at Mohal Bated, Tehsil Baddi, District Solan, Himachal Pradesh (the “ Proposed Greenfield Project ”) ; and 3. General corporate purposes.",
+        "unit": null,
+        "period": "IPO",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.120",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "diluted_eps",
+      "quote": "Our Company 7,281.02 2.00 [●] [●] 3.72 3.72 20.91%",
+      "record": {
+        "fieldName": "Diluted EPS",
+        "value": 3.72,
+        "unit": "₹/share",
+        "period": "FY2026",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.145",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "promoter_pledge_pct",
+      "quote": "As on the date of this Red Herring Prospectus, none of the Equity Shares held by our Promoters are pledged",
+      "record": {
+        "fieldName": "Promoter shares pledged/encumbered",
+        "value": 0,
+        "unit": "%",
+        "period": "Promoters only · RHP date · pledge",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.110",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "auditor_qualifications",
+      "quote": "Provident fund of ₹ 0.0047 million and labour welfare fund of ₹ 0.03 million for the financial year 2025-26 have not been paid till 31 March 2026 due to mismatch in employee records with Company and PF department. Provident fund of INR 0.0017 million and labour welfare fund of ₹ Nil for the financial year 2025-26 have not been paid till 30 June 2026 due to mismatch in employee records with Company and PF department",
+      "record": {
+        "fieldName": "Auditor qualifications or emphasis of matter on restated financials",
+        "value": "No modification requiring restatement adjustments (p.330). Note 44, CARO statutory dues — Provident fund of ₹ 0.0047 million and labour welfare fund of ₹ 0.03 million for the financial year 2025-26 have not been paid till 31 March 2026 due to mismatch in employee records with Company and PF department. Provident fund of INR 0.0017 million and labour welfare fund of ₹ Nil for the financial year 2025-26 have not been paid till 30 June 2026 due to mismatch in employee records with Company and PF department",
+        "unit": null,
+        "period": "FY2026 and June 2026 · see p.330 and Note 44",
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "p.394",
+        "confidence": 1,
+        "validationStatus": "verified"
+      }
+    },
+    {
+      "key": "ofs_shares",
+      "quote": null,
+      "record": {
+        "fieldName": "Offer for sale — number of equity shares",
+        "value": null,
+        "unit": "shares",
+        "period": null,
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "—",
+        "confidence": 0,
+        "validationStatus": "unavailable"
+      }
+    },
+    {
+      "key": "fresh_issue_shares",
+      "quote": null,
+      "record": {
+        "fieldName": "Fresh issue — number of equity shares",
+        "value": null,
+        "unit": "shares",
+        "period": null,
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "—",
+        "confidence": 0,
+        "validationStatus": "unavailable"
+      }
+    },
+    {
+      "key": "price_band_low",
+      "quote": null,
+      "record": {
+        "fieldName": "Price band — floor",
+        "value": null,
+        "unit": "₹/share",
+        "period": null,
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "—",
+        "confidence": 0,
+        "validationStatus": "unavailable"
+      }
+    },
+    {
+      "key": "price_band_high",
+      "quote": null,
+      "record": {
+        "fieldName": "Price band — cap",
+        "value": null,
+        "unit": "₹/share",
+        "period": null,
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "—",
+        "confidence": 0,
+        "validationStatus": "unavailable"
+      }
+    },
+    {
+      "key": "promoter_holding_post_pct",
+      "quote": null,
+      "record": {
+        "fieldName": "Promoter & group holding post-offer",
+        "value": null,
+        "unit": "%",
+        "period": null,
+        "sourceFile": "Milestone_RHP.pdf",
+        "pageOrSection": "—",
+        "confidence": 0,
+        "validationStatus": "unavailable"
+      }
+    }
+  ],
+  "internal": {
+    "proposedBidCr": 0,
+    "bankHoldingPct": 0,
+    "limits": {
+      "issuerLimitCr": 0,
+      "issuerUtilisedCr": 0,
+      "annualLimitCr": 0,
+      "annualUtilisedCr": 0,
+      "exposureLimitCr": 0,
+      "exposureUtilisedCr": 0
+    }
+  },
+  "audit": [
+    {
+      "actor": "system",
+      "timestamp": "2026-12-16T04:27:30.347Z",
+      "action": "Indexed 543 pages of Milestone_RHP.pdf SHA256 ba640db1dd8af8f2dc368fb75d9963a16fc300aca2109e19df62a75ef4796285",
+      "reason": "Local text extraction. PDF p.4 intentionally blank.",
+      "version": 1,
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "5ac02333ceb6203bc6ccab73021cd20816f679522decbea427f7100c6d79fdf5"
+    },
+    {
+      "actor": "system",
+      "timestamp": "2026-12-16T04:27:30.347Z",
+      "action": "Parsed 30 fields with local filing-specific rules",
+      "afterValue": "5 gaps",
+      "version": 2,
+      "prevHash": "5ac02333ceb6203bc6ccab73021cd20816f679522decbea427f7100c6d79fdf5",
+      "hash": "911fdcb96272ce15751a41aedca9fcb3f19aa81754da944676a09a7bfc5b7cdb"
+    }
+  ],
+  "approval": null,
+  "exceptions": [
+    {
+      "id": "EXC-ofs_shares",
+      "relatedField": "Offer for sale — number of equity shares",
+      "kind": "missing_field",
+      "resolved": false,
+      "severity": "critical",
+      "description": "Share count is a placeholder on PDF p.81. Confirm final allocation, without rounding the disclosed amount into shares."
+    },
+    {
+      "id": "EXC-fresh_issue_shares",
+      "relatedField": "Fresh issue — number of equity shares",
+      "kind": "missing_field",
+      "resolved": false,
+      "severity": "non_critical",
+      "description": "Share count is a placeholder on PDF p.81. Confirm final allocation, without rounding the disclosed amount into shares."
+    },
+    {
+      "id": "EXC-price_band_low",
+      "relatedField": "Price band — floor",
+      "kind": "missing_field",
+      "resolved": false,
+      "severity": "critical",
+      "description": "Price band — floor requires separate evidence."
+    },
+    {
+      "id": "EXC-price_band_high",
+      "relatedField": "Price band — cap",
+      "kind": "missing_field",
+      "resolved": false,
+      "severity": "critical",
+      "description": "Price band — cap requires separate evidence."
+    },
+    {
+      "id": "EXC-promoter_holding_post_pct",
+      "relatedField": "Promoter & group holding post-offer",
+      "kind": "missing_field",
+      "resolved": false,
+      "severity": "critical",
+      "description": "Review the transfer addendum and final allocation before entering post-offer ownership. https://www.axiscapital.co.in/contents/MIlestone%20Gears%20Limited-Addendum%20to%20RHP-1796364648.pdf"
+    }
+  ]
+}

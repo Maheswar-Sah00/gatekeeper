@@ -1,49 +1,140 @@
 {
- "rows": [
-  {
-   "metric": "EBITDA margin FY26 (%)",
-   "ours": 28.85,
-   "rhp": 28.85,
-   "src": "p.151, p.432",
-   "def": "same: EBITDA / revenue from operations"
-  },
-  {
-   "metric": "Revenue growth FY26 vs FY25 (%)",
-   "ours": -22.69,
-   "rhp": -22.69,
-   "src": "p.437",
-   "def": "same"
-  },
-  {
-   "metric": "Issue size at ₹700 cap (₹ cr)",
-   "ours": 852.18,
-   "rhp": 852.18,
-   "src": "public announcement (cap from price-band advert)",
-   "def": "same: OFS shares × cap"
-  },
-  {
-   "metric": "PAT margin FY26 (%)",
-   "ours": 13.75,
-   "rhp": 13.75,
-   "src": "p.432 (total income ₹3,699.39m quoted from p.432)",
-   "def": "same: PAT / total income"
-  },
-  {
-   "metric": "ROE FY26 (%)",
-   "ours": 9.2,
-   "rhp": 9.75,
-   "src": "p.151",
-   "def": "DIFFERS: ours = PAT / closing equity; RHP = PAT / average equity ((5,531.59 + 4,901.38) / 2 → 9.75%)"
-  },
-  {
-   "metric": "Debt to equity FY26 (x)",
-   "ours": 0.21,
-   "rhp": 0.14,
-   "src": "p.397 definition, net debt ₹774.31m p.432",
-   "def": "DIFFERS: ours = gross borrowings / equity; RHP = net debt / equity (774.31 / 5,531.59 = 0.14)"
-  }
- ],
- "same": 4,
- "defDiff": 2,
- "wrong": 0
+  "basisNote": "FY2026 · Tonbo uses total income for PAT margin and average equity for ROE. Capital gearing uses ₹177.80m net debt (PDF p.397). The separate net debt / EBITDA table uses ₹774.31m (p.432). Gross debt / equity uses borrowings before deductions.",
+  "rows": [
+    {
+      "name": "EBITDA margin",
+      "a": {
+        "value": 1046.18,
+        "cell": "'Extracted Data'!B16",
+        "source": "Tonbo_RHP.pdf p.149"
+      },
+      "b": {
+        "value": 3626.48,
+        "cell": "'Extracted Data'!B14",
+        "source": "Tonbo_RHP.pdf p.149"
+      },
+      "basis": "Revenue from operations",
+      "reported": 28.85,
+      "page": 432,
+      "unit": "%",
+      "result": 28.848359842050698,
+      "status": "Match",
+      "growth": false,
+      "scale": 100,
+      "label": "EBITDA"
+    },
+    {
+      "name": "Revenue growth",
+      "a": {
+        "value": 3626.48,
+        "cell": "'Extracted Data'!B14",
+        "source": "Tonbo_RHP.pdf p.149"
+      },
+      "b": {
+        "value": 4690.8,
+        "cell": "'Extracted Data'!B15",
+        "source": "Tonbo_RHP.pdf p.149"
+      },
+      "basis": "Prior fiscal year revenue",
+      "reported": -22.69,
+      "page": 437,
+      "unit": "%",
+      "result": -22.68951991131577,
+      "status": "Match",
+      "growth": true,
+      "scale": 100,
+      "label": "Current revenue"
+    },
+    {
+      "name": "PAT margin",
+      "a": {
+        "value": 508.8,
+        "cell": "'Extracted Data'!B17",
+        "source": "Tonbo_RHP.pdf p.432"
+      },
+      "b": {
+        "value": 3699.39,
+        "cell": null,
+        "source": "RHP p.432 (transcribed)"
+      },
+      "basis": "Total income",
+      "reported": 13.75,
+      "page": 432,
+      "unit": "%",
+      "result": 13.753618839862789,
+      "status": "Match",
+      "growth": false,
+      "scale": 100,
+      "label": "PAT"
+    },
+    {
+      "name": "Return on equity",
+      "a": {
+        "value": 508.8,
+        "cell": "'Extracted Data'!B17",
+        "source": "Tonbo_RHP.pdf p.432"
+      },
+      "b": {
+        "value": 5216.49,
+        "cell": null,
+        "source": "RHP p.432 (transcribed)"
+      },
+      "basis": "Average shareholders’ funds",
+      "reported": 9.75,
+      "page": 432,
+      "unit": "%",
+      "result": 9.753684949074954,
+      "status": "Match",
+      "growth": false,
+      "scale": 100,
+      "label": "PAT"
+    },
+    {
+      "name": "Capital gearing",
+      "a": {
+        "value": 177.8,
+        "cell": null,
+        "source": "RHP p.397 (transcribed)"
+      },
+      "b": {
+        "value": 5531.59,
+        "cell": "'Extracted Data'!B22",
+        "source": "Tonbo_RHP.pdf p.409"
+      },
+      "basis": "Closing equity",
+      "reported": 0.03,
+      "page": 397,
+      "unit": "×",
+      "result": 0.032142656993739596,
+      "status": "Match",
+      "growth": false,
+      "scale": 1,
+      "label": "Net debt"
+    },
+    {
+      "name": "Net debt / EBITDA",
+      "a": {
+        "value": 774.31,
+        "cell": null,
+        "source": "RHP p.432 (transcribed)"
+      },
+      "b": {
+        "value": 1046.18,
+        "cell": "'Extracted Data'!B16",
+        "source": "Tonbo_RHP.pdf p.149"
+      },
+      "basis": "EBITDA",
+      "reported": 0.74,
+      "page": 432,
+      "unit": "×",
+      "result": 0.7401307614368463,
+      "status": "Match",
+      "growth": false,
+      "scale": 1,
+      "label": "Net debt"
+    }
+  ],
+  "same": 6,
+  "needsInput": 0,
+  "wrong": 0
 }

@@ -1,69 +1,46 @@
-// Score every saved extraction run against the hand-checked answer key. $0 (no model call).
-// "Model alone" = the model's raw answers taken as-is. "With Gatekeeper" = only what code verified goes into
-// the note; everything else goes to the reviewer. Posts scores to Langfuse when configured.
-// Run: npx tsx scripts/eval-answer-key.ts
-process.loadEnvFile(".env.local");
+// Run from app with Node 22.18+ or tsx. No environment file or model access.
 import fs from "node:fs";
 import path from "node:path";
-import type { ProposedField, CitationCheck } from "../src/lib/extraction/verify-citation";
-import { postScores } from "../src/lib/llm/trace";
+import { scoreRun } from "../src/lib/extraction/eval-answer-key.ts";
+import { IPO_FIELDS } from "../src/lib/extraction/field-specs.ts";
 
-type KeyField = { value?: string | number; absent?: boolean; match?: string; pages?: number[] };
-const root = path.resolve(__dirname, "../..");
-const key = JSON.parse(fs.readFileSync(path.join(root, "data/answer-key/Tonbo_RHP.answer-key.json"), "utf8")).fields as Record<string, KeyField>;
-
-function valueCorrect(k: KeyField, p: ProposedField): boolean {
-  if (k.absent) return !p.found;
-  if (!p.found) return false;
-  const got = p.numeric_value ?? p.value;
-  if (typeof k.value === "number") return Number(String(got).replace(/,/g, "")) === k.value;
-  const g = String(got ?? "").toLowerCase();
-  if (k.match?.startsWith("text:")) {
-    return k.match.slice(5).split("|").some((alt) => alt.split("&").every((t) => g.includes(t.trim())));
-  }
-  return g === String(k.value).toLowerCase();
-}
-
-const runs = ["Tonbo_RHP.extraction.run1.json", "Tonbo_RHP.extraction.run2.json", "Tonbo_RHP.extraction.json"]
-  .map((f) => path.join(root, "data/processed", f))
-  .filter((f) => fs.existsSync(f));
-
-async function main() {
-  const rows: string[] = [];
-  for (const file of runs) {
-    const x = JSON.parse(fs.readFileSync(file, "utf8")) as { proposals: ProposedField[]; checks: Record<string, CitationCheck> };
-    let scored = 0, correct = 0, citedWrongPage = 0, wrongInNoteAlone = 0, wrongInNoteGk = 0, toReviewer = 0, missedFindable = 0;
-    for (const [k, kf] of Object.entries(key)) {
-      const p = x.proposals.find((q) => q.key === k);
-      if (!p) continue; // field did not exist in that run
-      scored++;
-      const ok = valueCorrect(kf, p);
-      if (ok) correct++;
-      if (!kf.absent && !p.found) missedFindable++;
-      const badPage = p.found && kf.pages && p.page !== null && !kf.pages.includes(p.page);
-      if (badPage) citedWrongPage++;
-      // model alone: every found answer goes into the note as cited
-      if (p.found && (!ok || badPage)) wrongInNoteAlone++;
-      // with Gatekeeper: only verified/page-corrected answers go in, with the corrected page
-      const c = x.checks[k];
-      const accepted = c === "verified" || c === "page_corrected";
-      if (accepted && !ok) wrongInNoteGk++;
-      if (!accepted && p.found) toReviewer++;
+const data = path.resolve(process.cwd(), "../data");
+const read = (file: string) => JSON.parse(fs.readFileSync(path.join(data, file), "utf8"));
+const key = read("answer-key/Tonbo_RHP.answer-key.json");
+const source = read("processed/Tonbo_RHP.pages.json");
+if (!source.sha256 || !key.document.includes(source.sha256.slice(0, 12))) throw new Error("Answer key and page set do not match");
+const runs = ["run1.", "run2.", ""].map(s => "Tonbo_RHP.extraction." + s + "json");
+const results = runs.map(file => {
+  const run = read("processed/" + file);
+  if (run.sha256 !== source.sha256) throw new Error(file + " has a different document hash");
+  return { file, ...scoreRun(key.fields, run, source, IPO_FIELDS) };
+});
+if (process.argv.includes("--json")) {
+  console.log(JSON.stringify({ document: key.document, sha256: source.sha256, results }, null, 2));
+} else {
+  console.log("Tonbo RHP · extraction records only · one builder-labelled key · PDF page numbering");
+  console.table(results.map(r => ({
+    file: r.file,
+    proposals: r.proposed + "/" + r.total,
+    values: r.matched + "/" + r.findable,
+    absent: r.correctAbstentions + "/" + r.expectedAbsent,
+    rawPageGaps: r.rawPageMismatches + "/" + r.found,
+    acceptedPageGaps: r.acceptedPageMismatches + "/" + r.accepted,
+    checkedCoverage: r.supported + "/" + r.findable,
+    referredFound: r.referred,
+  })));
+  for (const r of results) {
+    console.log(r.file);
+    for (const x of r.details) {
+      const flags = [...x.issues];
+      if (x.duplicated) flags.push("duplicate");
+      if (x.omitted) flags.push("no unique proposal");
+      else if (!x.valueMatch) flags.push("value or absence mismatch");
+      if (x.found && !x.accepted) flags.push("review");
+      if (x.found && !x.rawPageMatch) flags.push("raw page outside key");
+      if (flags.length) console.log(" ", x.field, flags.join(", "), "[raw", x.rawPage, "final", x.finalPage, "]");
     }
-    const name = path.basename(file);
-    rows.push(
-      `${name}: ${correct}/${scored} correct (${((100 * correct) / scored).toFixed(1)}%), missed ${missedFindable} findable; ` +
-        `model alone would put ${wrongInNoteAlone} wrong value/page into the note (${citedWrongPage} wrong pages); ` +
-        `with Gatekeeper: ${wrongInNoteGk} wrong in note, ${toReviewer} sent to reviewer`
-    );
-    if (name === "Tonbo_RHP.extraction.json") {
-      await postScores([
-        { name: "field_accuracy_pct", value: (100 * correct) / scored, comment: name },
-        { name: "wrong_in_note_model_alone", value: wrongInNoteAlone, comment: name },
-        { name: "wrong_in_note_with_gatekeeper", value: wrongInNoteGk, comment: name },
-      ]);
-    }
+    if (r.unscoredProposals.length || r.unscoredRecords.length) console.log("Unscored", r.unscoredProposals, r.unscoredRecords);
   }
-  console.log(rows.join("\n"));
+  console.log("Page gaps require review. A valid alternate page may be absent from the key. Use --json for all fields.");
 }
-main();

@@ -37,17 +37,6 @@ const norm = (s: string) =>
     .replace(/\s+/g, " ")
     .trim();
 
-/** Digits-only form so "1,23,456.70", "123456.7" and "₹ 1,23,456.70" compare equal. */
-function numberForms(n: number): string[] {
-  const forms = new Set<string>();
-  for (const d of [0, 1, 2]) {
-    const fixed = n.toFixed(d);
-    forms.add(fixed);
-    forms.add(fixed.replace(/\.0+$/, ""));
-  }
-  return [...forms];
-}
-
 /** Numbers in a quote; accounting brackets "(177.37)" are read as negatives. */
 function quoteNumbers(quote: string): string[] {
   return (quote.match(/\(\s*\d[\d,]*(?:\.\d+)?\s*\)|-?\d[\d,]*(?:\.\d+)?/g) ?? []).map((m) =>
@@ -63,7 +52,7 @@ function textGrounded(value: string, pageText: string): boolean {
 }
 
 export function checkCitation(pages: SourcePage[], f: ProposedField, minConfidence = 0.6): CitationCheck {
-  if (!f.found || f.page === null || !f.quote) return "not_found_in_document";
+  if (!f.found || f.page === null || !f.quote?.trim() || (f.numeric_value===null && !f.value?.trim())) return "not_found_in_document";
   let page = pages.find((p) => p.page === f.page);
   let corrected = false;
   if (!page || !norm(page.text).includes(norm(f.quote))) {
@@ -80,14 +69,14 @@ function checkValue(page: SourcePage, f: ProposedField, minConfidence: number): 
   if (!f.quote) return "not_found_in_document";
   if (f.numeric_value !== null) {
     const inQuote = quoteNumbers(f.quote);
-    const ok = numberForms(f.numeric_value).some((form) => inQuote.some((q) => q === form || Number(q) === Number(form)));
+    const ok = Number.isFinite(f.numeric_value) && inQuote.some(q => Number(q) === f.numeric_value);
     if (!ok) return "value_not_in_quote";
   } else if (f.value && !norm(f.quote).includes(norm(f.value)) && !textGrounded(f.value, page.text)) {
     // text values: every word of the value must appear on the cited page (lists and dates span lines);
     // a paraphrase or inference ("OFS", "none pledged") is routed to the reviewer, never accepted
     return "value_not_in_quote";
   }
-  if (f.confidence < minConfidence) return "low_confidence";
+  if (!Number.isFinite(f.confidence) || f.confidence>1 || f.confidence < minConfidence) return "low_confidence";
   return "verified";
 }
 
