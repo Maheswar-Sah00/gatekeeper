@@ -1,3 +1,4 @@
+import {scoped} from "@/lib/review-scope";
 import {access} from "@/lib/access";
 import {after} from "next/server";
 import fs from "node:fs";
@@ -8,12 +9,12 @@ import {importPacket} from "@/lib/ingestion/import-packet";
 
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
-const root=path.join(uploadDir,"pending");
+const root=()=>path.join(uploadDir(),"pending");
 const limit=48*1024*1024+65536;
 type Status={stage:string;id?:string;error?:string;reused?:boolean};
 const queue=new Map<string,Promise<void>>();
 let tail=Promise.resolve();
-function file(job:string,ext:string){return path.join(root,job+"."+ext)}
+function file(job:string,ext:string){return path.join(root(),job+"."+ext)}
 function write(job:string,s:Status){
  const tmp=file(job,"tmp");
  fs.writeFileSync(tmp,JSON.stringify(s),{mode:0o600});
@@ -45,7 +46,7 @@ function schedule(job:string){
  tail=run.catch(()=>{});
  after(()=>run);
 }
-export async function POST(req:Request){
+async function handlePOST(req:Request){
   const identity=access(req,"write");
   if(identity instanceof Response)return identity;
 
@@ -62,12 +63,12 @@ export async function POST(req:Request){
   return Response.json({error:"Select files up to 48 MB combined."},{status:400});
  const bytes=Buffer.from(await req.arrayBuffer());
  if(bytes.length!==size)return Response.json({error:"Incomplete upload. Retry with the original files."},{status:400});
- fs.mkdirSync(root,{recursive:true,mode:0o700});
+ fs.mkdirSync(root(),{recursive:true,mode:0o700});
  const key=randomBytes(24).toString("hex");
  // Retain interrupted packets for one day, never delete an active job.
- for(const name of fs.readdirSync(root)){
+ for(const name of fs.readdirSync(root())){
   if(!/^[a-f0-9]{48}\.(body|json|tmp)$/.test(name)||queue.has(name.slice(0,48)))continue;
-  const f=path.join(root,name);
+  const f=path.join(root(),name);
   const stat=fs.statSync(f,{throwIfNoEntry:false});
   if(stat&&Date.now()-stat.mtimeMs>86400000)fs.rmSync(f,{force:true});
  }
@@ -76,3 +77,5 @@ export async function POST(req:Request){
  schedule(key);
  return Response.json({job:key},{status:202});
 }
+
+export const POST=scoped(handlePOST);

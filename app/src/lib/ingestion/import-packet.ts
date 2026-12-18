@@ -26,7 +26,7 @@ export async function importPacket(req:Request,progress:(stage:string)=>void=()=
   const parent=data.get("reextract");
   if(parent!==null){
    if(typeof parent!=="string"||!/^[a-f0-9]{64}$/.test(parent)||data.has("pdf"))return fail("Select one saved case.");
-   if(!fs.existsSync(path.join(uploadDir,parent+".json"))||!fs.existsSync(uploadFile(parent)))return fail("Original case or PDF missing. Upload the original PDF again.",404);
+   if(!fs.existsSync(path.join(uploadDir(),parent+".json"))||!fs.existsSync(uploadFile(parent)))return fail("Original case or PDF missing. Upload the original PDF again.",404);
    const old=loadCase(parent);
    const sourceHash=old.audit[0]?.action.match(/ SHA256 ([a-f0-9]{64})$/)?.[1];
    const bytes=fs.readFileSync(uploadFile(parent));
@@ -66,9 +66,9 @@ export async function importPacket(req:Request,progress:(stage:string)=>void=()=
   const provider=assistedProvider();
   if(assisted&&!provider)return fail("Assisted extraction is disabled. Retry with local extraction.");
   const hashes=[...input.keys()].sort();
-  if(assisted)hashes.push("assisted-v2-"+provider);
+  if(assisted)hashes.push(provider==="Groq"?"assisted-v5-Groq":"assisted-v2-"+provider);
   let id=hashes.length===1?hashes[0]!:createHash("sha256").update(hashes.join(":")).digest("hex");
-  if(fs.existsSync(path.join(uploadDir,id+".json"))){
+  if(fs.existsSync(path.join(uploadDir(),id+".json"))){
    const old=loadCase(id);
    if(issuer&&old.issuerName.toLowerCase()!==issuer.toLowerCase())return fail("This PDF is already in your inbox under "+old.issuerName+".");
    return Response.json({id,reused:true});
@@ -84,13 +84,14 @@ export async function importPacket(req:Request,progress:(stage:string)=>void=()=
   let review=parsed;
   if(assisted&&missingSpecs(parsed).length){
    progress("Checking missing figures with "+provider);
-   const pages=rhp.pages.filter(p=>p.page<=4||/summary of (?:the )?offer|restated consolidated financial information|objects of the offer|basis for (?:the )?offer price|capital structure/i.test(p.text)).slice(0,18).map(p=>({page:p.page,text:p.text.slice(0,5500)}));
+   const pages=provider==="Groq"?rhp.pages:rhp.pages.filter(p=>p.page<=4||/summary of (?:the )?offer|restated consolidated financial information|objects of the offer|basis for (?:the )?offer price|capital structure/i.test(p.text)).slice(0,18).map(p=>({page:p.page,text:p.text.slice(0,5500)}));
    try{
     const specs=missingSpecs(parsed);
     const readings=provider==="Groq"?await groqReadings(pages,specs):
      (await (await import("../extraction/extract-fields")).extractFields(pages,"Prospectus.pdf",specs,{maxTokens:6000})).proposals;
     review=proposeMissing(parsed,pages,readings);
-    review.upload!.assistance=provider+" · "+(Object.keys(review.upload!.candidates).length-Object.keys(parsed.upload!.candidates).length)+" new suggestions. Confirm each reading before use.";
+    const added=specs.filter(f=>review.upload!.candidates[f.key]?.value!==undefined).length;
+    review.upload!.assistance=provider+" · "+added+" new "+(added===1?"suggestion":"suggestions")+" from "+specs.length+" missing readings. "+(added?"Check each suggestion against its cited page.":"No additional quoted values passed verification.");
    }catch{
     // Keep the draft usable without caching an outage as a successful AI run.
     id=randomBytes(32).toString("hex");
@@ -109,7 +110,7 @@ export async function importPacket(req:Request,progress:(stage:string)=>void=()=
    s=applyBudget(s,plan,new Date().toISOString());
   }
   progress("Saving the review");
-  fs.mkdirSync(uploadDir,{recursive:true});
+  fs.mkdirSync(uploadDir(),{recursive:true});
   if(!fs.existsSync(uploadFile(id)))fs.writeFileSync(uploadFile(id),input.get(rhp.sha256)!.bytes,{flag:"wx"});
   for(const d of docs)if(d!==rhp&&!fs.existsSync(uploadFile(d.sha256)))fs.writeFileSync(uploadFile(d.sha256),input.get(d.sha256)!.bytes,{flag:"wx"});
   saveCase(s);

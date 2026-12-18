@@ -1,3 +1,4 @@
+import {scoped,isJudge} from "@/lib/review-scope";
 import {access} from "@/lib/access";
 import {discover} from "@/lib/ingestion/discovery";
 import {caseKey} from "@/lib/case/store";
@@ -26,7 +27,7 @@ function view(s: CaseState) {
   return { case: s, gate: gate(s), metrics: metricsFor(s), risks: riskChecklist(s), tools: tools() };
 }
 
-export async function GET(req:Request) {
+async function handleGET(req:Request) {
   const identity=access(req,"read");
   if(identity instanceof Response)return identity;
 
@@ -45,7 +46,7 @@ export async function GET(req:Request) {
   return NextResponse.json({...view(s),identity},{headers:{"Cache-Control":"private, no-store"}});
 }
 
-export async function POST(req: Request) {
+async function handlePOST(req: Request) {
   const identity=access(req,"case");
   if(identity instanceof Response)return identity;
 
@@ -72,10 +73,14 @@ export async function POST(req: Request) {
     else if (body.action === "reset") return NextResponse.json(view(await (await import("@/lib/workflow/case-workflow")).startCase()));
     else return NextResponse.json({ error: "unknown action" }, { status: 400 });
     saveCase(s);
-    if(body.action==="exposure" || body.action==="scenario" || body.action==="market" || body.action==="evidence" || !s.workflow) return NextResponse.json(view(s));
+    if(isJudge()||body.action==="exposure" || body.action==="scenario" || body.action==="market" || body.action==="evidence" || !s.workflow) return NextResponse.json(view(s));
     return NextResponse.json(view(await (await import("@/lib/workflow/case-workflow")).advanceCase()));
   } catch (e) {
     if (e instanceof ReviewError) return NextResponse.json({ error: e.message }, { status: 422 });
     throw e;
   }
 }
+
+export const GET=scoped(handleGET);
+
+export const POST=scoped(handlePOST);

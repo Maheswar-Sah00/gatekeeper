@@ -1,3 +1,4 @@
+import {reviewRoot} from "../review-scope";
 // File-backed store for the single demo case (server only).
 import fs from "node:fs";
 import path from "node:path";
@@ -5,35 +6,34 @@ import type { CaseState } from "./case";
 import { caseFromExtraction, loadExtraction, PROCESSED_DIR } from "./case-from-extraction";
 import { sampleCase } from "./sample-case";
 
-const ROOT = process.env.GATEKEEPER_REVIEW_DIR || path.resolve(process.cwd(), "../data/reviews");
-export const uploadDir=path.join(ROOT,"uploads");
+export const uploadDir=()=>path.join(reviewRoot(),"uploads");
 export function caseKey(req:Request):boolean|string{
  const q=new URL(req.url).searchParams;
  if(!q.has("case"))return q.get("issuer")==="milestone";
  const id=q.get("case")!;
- if(!/^[a-f0-9]{64}$/.test(id)||!fs.existsSync(path.join(uploadDir,id+".json")))throw Error("Unknown upload");
+ if(!/^[a-f0-9]{64}$/.test(id)||!fs.existsSync(path.join(uploadDir(),id+".json")))throw Error("Unknown upload");
  return id;
 }
 export function uploadFile(id:string){
  if(!/^[a-f0-9]{64}$/.test(id))throw Error("Invalid PDF identifier");
- return path.join(uploadDir,id+".pdf");
+ return path.join(uploadDir(),id+".pdf");
 }
 export function sourcePath(s:CaseState){
  return s.upload?uploadFile(s.upload.id):path.resolve(process.cwd(),"../data/raw",s.sourceFile);
 }
-const fileFor=(ms:boolean)=>path.join(ROOT,ms?"milestone.json":"current.json");
+const fileFor=(ms:boolean)=>path.join(reviewRoot(),ms?"milestone.json":"current.json");
 const seedFor=(ms:boolean)=>ms?path.join(PROCESSED_DIR,"milestone-case.json"):SEED;
 const SEED = path.join(PROCESSED_DIR, "case-state.json");
 function archive(s:CaseState){
   const hash=s.audit.at(-1)?.hash;
   if (!hash || !/^[a-f0-9]{64}$/.test(hash)) throw Error("Invalid review revision.");
-  fs.mkdirSync(ROOT,{recursive:true});
-  const file=path.join(ROOT,hash+".json");
+  fs.mkdirSync(reviewRoot(),{recursive:true});
+  const file=path.join(reviewRoot(),hash+".json");
   if (!fs.existsSync(file)) fs.writeFileSync(file,JSON.stringify(s),{flag:"wx"});
 }
 export function priorCase(hash:string){
   if(!/^[a-f0-9]{64}$/.test(hash)) return null;
-  const file=path.join(ROOT,hash+".json");
+  const file=path.join(reviewRoot(),hash+".json");
   if(!fs.existsSync(file))return null;
   const prior=JSON.parse(fs.readFileSync(file,"utf8")) as CaseState;
   return prior.audit.at(-1)?.hash===hash?prior:null;
@@ -47,7 +47,7 @@ export function freshCase(): CaseState {
 export function loadCase(ms:boolean|string=false): CaseState {
   if(typeof ms==="string"){
     uploadFile(ms);
-    const state=JSON.parse(fs.readFileSync(path.join(uploadDir,ms+".json"),"utf8")) as CaseState;
+    const state=JSON.parse(fs.readFileSync(path.join(uploadDir(),ms+".json"),"utf8")) as CaseState;
     if(state.upload?.id!==ms)throw Error("Upload mismatch");
     return state;
   }
@@ -63,7 +63,7 @@ export function loadCase(ms:boolean|string=false): CaseState {
 export function saveCase(s: CaseState) {
   const ms=s.sourceFile==="Milestone_RHP.pdf";
   if(s.upload)uploadFile(s.upload.id);
-  const FILE=s.upload?path.join(uploadDir,s.upload.id+".json"):fileFor(ms);
+  const FILE=s.upload?path.join(uploadDir(),s.upload.id+".json"):fileFor(ms);
   fs.mkdirSync(path.dirname(FILE), { recursive: true });
   const previous = fs.existsSync(FILE) ? FILE : seedFor(ms);
   if((!s.upload||fs.existsSync(FILE))&&fs.existsSync(previous)) archive(JSON.parse(fs.readFileSync(previous,"utf8")) as CaseState);
@@ -76,8 +76,8 @@ export function saveCase(s: CaseState) {
 export function replayTimestamp(s:CaseState){
  const hash=s.audit.at(-1)?.hash;
  if(!hash||!/^[a-f0-9]{64}$/.test(hash))throw Error("Invalid source revision");
- fs.mkdirSync(ROOT,{recursive:true});
- const file=path.join(ROOT,"allotment-"+hash+".time");
+ fs.mkdirSync(reviewRoot(),{recursive:true});
+ const file=path.join(reviewRoot(),"allotment-"+hash+".time");
  if(!fs.existsSync(file))fs.writeFileSync(file,new Date().toISOString(),{flag:"wx"});
  return new Date(fs.readFileSync(file,"utf8")).toISOString();
 }

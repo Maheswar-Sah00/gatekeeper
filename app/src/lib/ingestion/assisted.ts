@@ -4,7 +4,11 @@ import {IPO_FIELDS} from "../extraction/field-specs";
 import {checkCitation,type ProposedField,type SourcePage} from "../extraction/verify-citation";
 
 export function missingSpecs(s:CaseState){
- return IPO_FIELDS.filter(spec=>!s.upload?.candidates[spec.key]&&s.exceptions.some(e=>e.id==="EXC-"+spec.key&&!e.resolved));
+ return IPO_FIELDS.filter(spec=>{
+  const current=s.upload?.candidates[spec.key];
+  return current?.value===undefined&&!current?.alternatives?.length&&
+   s.exceptions.some(e=>e.id==="EXC-"+spec.key&&!e.resolved);
+ });
 }
 export function proposeMissing(s:CaseState,pages:SourcePage[],answers:ProposedField[]){
  if(!s.upload)return s;

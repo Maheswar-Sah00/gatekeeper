@@ -1,3 +1,4 @@
+import {scoped} from "@/lib/review-scope";
 import {access} from "@/lib/access";
 // POST audio (webm/ogg from the browser mic) → transcript. Deepgram (YC W16) Nova-3, language "multi"
 // handles English, Hindi and code-switched Hinglish. The text lands in the rationale box for the reviewer
@@ -6,7 +7,7 @@ import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
-export async function POST(req: Request) {
+async function handlePOST(req: Request) {
   const identity=access(req,"write");
   if(identity instanceof Response)return identity;
 
@@ -25,3 +26,5 @@ export async function POST(req: Request) {
   const alt = j.results?.channels?.[0]?.alternatives?.[0];
   return NextResponse.json({ transcript: alt?.transcript ?? "", confidence: alt?.confidence ?? null });
 }
+
+export const POST=scoped(handlePOST);

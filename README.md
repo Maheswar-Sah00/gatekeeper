@@ -1,236 +1,227 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="Gatekeeper" width="100%">
-
 # Gatekeeper
 
-**Review IPO evidence, compare bids and regenerate a consistent working and IC draft.**
+**Can an investment committee trace a number in its IPO note back to the page that supports it?**
 
-[![Live demo](https://img.shields.io/badge/Live_demo-open-f2622e?style=for-the-badge)](https://maheswar-sah00.github.io/gatekeeper/)
-[![Deck](https://img.shields.io/badge/Deck-PDF-ffb347?style=for-the-badge)](https://maheswar-sah00.github.io/gatekeeper/deck/Gatekeeper_AUreka.pdf)
-[![Tests](https://img.shields.io/badge/tests-vitest-9ad99a?style=for-the-badge)](#run-it-locally)
+Gatekeeper gives AU Bank’s treasury team a single place to check a prospectus, size a bid, test investment policy and prepare a committee pack.
 
-AUreka 2026 · Theme 2: AI-powered IPO Note and Investment Working automation · built on the real Tonbo Imaging RHP (554 pages, SEBI)
+[![Open Gatekeeper](https://img.shields.io/badge/Open_Gatekeeper-FF765D?style=for-the-badge&logo=railway&logoColor=111111)](https://gatekeeper-production-151b4d1e.up.railway.app/inbox)
+[![Guided review](https://img.shields.io/badge/5_step_walkthrough-191919?style=for-the-badge)](https://gatekeeper-production-151b4d1e.up.railway.app/?issuer=milestone&tab=needs&tour=1#review)
+[![Pitch deck](https://img.shields.io/badge/Pitch_deck-FFE0A6?style=for-the-badge)](deck/Gatekeeper_AUreka.pdf)
+
+[AUreka 2026](https://www.hackerearth.com/community/challenges/hackathon/aureka-hackathon-by-au-bank/) · **AU Small Finance Bank** · Theme 2 · AI-Powered IPO Note and Investment Working Automation
+
+[Judge walkthrough](#judge-walkthrough) · [System design](#system-design) · [Evidence](#evidence) · [Evaluation](#aureka-evaluation) · [Quick start](#quick-start)
 
 </div>
 
----
+[![Gatekeeper deal inbox with the upload and guided review options](docs/inbox-live.png)](https://gatekeeper-production-151b4d1e.up.railway.app/inbox)
 
-## Railway and Groq
+## Judge walkthrough
 
-Use the [server setup guide](app/RUNBOOK.md#railway) to deploy the full application. Optional Groq extraction suggests missing readings from public RHP text. Uploaded documents and reviewer accounts belong outside the repository. See [generic extraction results](app/benchmark-results.md) for the separate, unassisted benchmark.
+**Open the [Milestone Gears guide](https://gatekeeper-production-151b4d1e.up.railway.app/?issuer=milestone&tab=needs&tour=1#review).** It opens a prepared case in a browser-specific workspace. No sign-in or file upload is required. The numbered guide takes you through the same screens an analyst uses.
 
-## Local deal inbox and review stages
+| Step | Where to click | What to look for |
+| :--- | :--- | :--- |
+| **01** | **Needs you** → **Critical** | The prospectus leaves the final share count open. Inspect the page reference. Leave the count open until a filing supplies it. |
+| **02** | **Filings** → **Price band** | Match the issuer, date and original notice. Check the ₹211 floor, ₹222 cap and 67-share lot. Accept the notice into the draft after checking it. |
+| **03** | **Bid sizing** → **Budget** | Enter ₹7 crore as `70000000`. Compare the two prices, inspect the binding ceiling and save the comparison. |
+| **04** | **Policy** | Open a pending check. Compare the rule, its source clause, the measured exposure and the information needed to decide it. |
+| **05** | **Risks** → **Preview IC note** → **Download ZIP** | Read the draft recommendation and open the four documents. Match the revision suffix across their filenames. |
 
-Open /inbox on the local server for Tonbo and Milestone. The inbox reads the two local case files. It does not poll exchanges. Use the issuer link to inspect notices, save a bid and review exceptions. History is local and revision specific. The static site supports the Tonbo replay only.
+**For the AUreka reference case**, open [Tonbo Imaging](https://gatekeeper-production-151b4d1e.up.railway.app/?tab=needs&tour=1#review). Use **Facts** to inspect a citation and **Audit log** to follow an edit. The [original 554-page RHP](data/raw/Tonbo_RHP.pdf) is in the repository.
 
-Run `npm run milestone` from app to read the stored price notice, addendum, basis of allotment and 543-page RHP. This regenerates the Milestone notice data and draft files under data/reviews/milestone-replay. The original seed is preserved unless explicitly refreshed. Rebuild the server after changing bundled notices. The parser uses the layout of these editions. New prospectuses require validation.
+### Try a fresh upload with Groq
 
-For Milestone, accept both notices and expand Final allotment in Filings to export a separate retrospective draft. This requires all three allotment fields to be unresolved in the original case. It uses the December 3 transfer and December 14 basis of allotment. The shareholding calculation assumes no other transfers. Original bid evidence remains unchanged.
+1. Download the [Veyora training packet](https://github.com/Maheswar-Sah00/gatekeeper/raw/refs/heads/main/docs/Veyora-training.zip) and unzip it.
+2. Open the [deal inbox](https://gatekeeper-production-151b4d1e.up.railway.app/inbox#start). Select all five files together. The fictional case contains an RHP, price notice, anchor letter, policy extract and budget with exposure balances.
+3. Select **Ask Groq** to run the assisted path, then **Upload RHP**. Watch the intake status and check the suggestion count in **Needs you**.
+4. In **Bid sizing**, verify a 75-share lot costs ₹13,500 at ₹180 and ₹14,400 at ₹192. Change the budget and save it.
+5. Download the pack. Find the revised amount in Excel and the Word note. Look for the corresponding change in the audit JSON.
 
-## Internal exposure screening
+Use public or fictional documents in the judge workspace. The Veyora data and policy are illustrative.
 
-Use the local Policy tab after accepting the price notice and saving a comparison. Download the JSON input, enter balances in rupees before the proposed bid and cite the internal report and page. Set issuer, annual and aggregate exposure limits and used amounts, plus the group's used amount. Preview the remaining amounts at each price. Attach only data authorised for local storage. The audit log and prior versions retain the balances. Use a separate private directory via GATEKEEPER_REVIEW_DIR for tests.
+## Why Gatekeeper
 
-The provisional screen adds the greater cash requirement to each existing balance. Its group limit is ₹50 crore. Bid sizing retains its own hypothetical ceilings. Saving another comparison retires the snapshot. Exposure inputs cannot establish signed policy, current bank ownership, public float or rating outlook. Real cases stay in draft. The app has no authenticated reviewer identities or production authorisation.
+An IPO changes while the analyst is preparing the working. A prospectus may leave the price blank. A later advertisement supplies it. Anchor allocations arrive separately. A revised price changes the cash requirement, which can change the exposure decision. The spreadsheet and committee note then need the same correction.
 
-## Try the local prototype
+Gatekeeper keeps the evidence, reviewer decisions and calculations together in a versioned case. A change to accepted terms retires the earlier bid comparison. The analyst can see what needs review before regenerating the pack.
 
-1. Start the local app using the instructions below. Open **Filings** to compare the lead manager’s price-band notice with the BSE anchor letter. Review each source and record a reason to include it in the draft. Enter a reviewer name and open **Facts** to inspect the original page of an extracted figure. **Needs you** records the rationale and evidence locator for manual corrections.
-2. Open **Bid sizing**. Compare a fixed cash budget with a fixed number of lots at floor and cap. The example uses illustrative terms and four remaining ceilings in rupees. The smallest ceiling is shown even when several tie. Changing the model does not select a bid or modify filing evidence.
-3. Save the comparison. Tonbo scenarios show a separate historical comparison using the FY2026 diluted EPS table on PDF page 146. Four consolidated peers are comparable. The standalone peer is marked excluded. The financial working also reports market cap divided by restated profit, a different valuation basis.
-4. Open **Market** to preview fictional allocations or download the input format. Supply an approved JSON snapshot with its own dates, issuer and document locators. Anchors and peers can be submitted separately or together. A new import replaces the previous snapshot. The app checks arithmetic and metadata, and relies on the reviewer to confirm the underlying document.
-5. Download Excel, Word, the exceptions CSV and audit JSON. Excel recalculates supported metrics and bid scenarios. Policy, market and exception rows are frozen at export. A saved change clears any earlier approval. On the local server use **Audit log** to retrieve a previous working after another edit.
+![Milestone Gears review showing the five steps, open evidence requests, approval state and downloadable files](docs/review-live.png)
 
-## Evidence available in this version
+## How the review works
 
-| Source | Use | Coverage |
-|---|---|---|
-| [Tonbo price band](https://live.jmfl.com/od/UploadedFiles/1ACACE31-A0DB-415D-B763-B1A5992D36D6.pdf#page=1) | Manually transcribed reference card with record digest | ₹665 floor, ₹700 cap and 21 shares per lot |
-| [Tonbo anchor intimation](https://www.bseindia.com/downloads/UploadDocs/Notices/Attach/AnchorIntimationLetter%24043bc1d8-35cb-4a88-aa42-389c8342f730.pdf) | PDF text parser and primary table reconciliation | 43 allocation rows, 3,648,013 shares at ₹700 |
-| [Milestone Gears anchor intimation](https://www.bseindia.com/downloads/UploadDocs/Notices/Attach/Anchor_Intimation%24a879169b-df42-4cdc-9739-b374f2d7fa3b.pdf) | Second issuer parser check and read-only comparison | 25 allocation rows, 13,175,673 shares at ₹222 |
+### A decision you can reproduce
 
-The bundled anchor records in app/src/lib/ingestion/letters.json include source hashes and retrieval times. Concentration uses allocation rows. Multiple schemes may belong to one institution. Annexure rows repeating the primary table are excluded. The full allotment announcement published later is excluded from the pre-bid analysis.
+Milestone Gears illustrates why the lot size matters. Take a ₹7 crore budget and hold the budget constant. The [price notice](data/raw/Milestone_price.pdf) specifies the lot size and the two prices.
 
-Use **Filings → Import a notice PDF** on the local server to preview a matching issuer's English price-band notice or anchor letter. Include a notice date and source organization. Supported files have up to 25 pages and 12 MB. Up to eight scanned pages may use the local English OCR cache. Scanned layouts and unsupported formats can require manual review. The server retains uploads under its private review directory, including unaccepted files. The preview is separate from the case until accepted. Changes to the price band retire prior scenarios. Static builds provide reference cards only.
+| Calculation | Floor | Cap |
+| :--- | ---: | ---: |
+| Price per share | ₹211 | ₹222 |
+| Cost of 67 shares | ₹14,137 | ₹14,874 |
+| Whole lots within budget | 4,951 | 4,706 |
+| Shares | 3,31,717 | 3,15,302 |
+| Cash required | ₹6,99,92,287 | ₹6,99,97,044 |
+| Unused budget | ₹7,713 | ₹2,956 |
 
-## Reproducible demo
+At the cap, the same budget buys **245 fewer lots**. Gatekeeper also checks the proposed cash against remaining issuer, annual, aggregate and group headroom. The [scenario engine](app/src/lib/case/scenario.ts) works in paise and rounds down to whole lots. The reviewer sees both the budget result and the binding policy ceiling.
 
-Use the original case, accept each matching filing after inspection and review the separate suggested RHP readings at PDF pages 89, 139 and 445. Compare a ₹70,000,000 budget across the accepted terms. At ₹700, 4,761 lots represent 99,981 shares. Excel contains a separate allocation sheet with row-level source pages, weights, cash and a reconciliation check. Do not infer a company-level holding limit from anchor participation.
-
-## Review boundaries
-
-The real Tonbo filing stays in draft review until the actual policy clauses and exposure evidence can be incorporated. UC2 thresholds are preliminary screening rules. Names are typed, and the maker–checker approval path is simulated. Cases with missing inputs, breached checks or damaged audit chains cannot receive a simulated approval. AU's published anchor participation analysis concerns other investors in the book.
-
-The server uses the saved extraction as a seed. Local edits are stored separately in ignored data/reviews. Use GATEKEEPER_REVIEW_DIR for isolated tests. The review store separates two cases on one host. The static build stores its current case in the browser and renders current downloads there. Historical workbook retrieval requires the server. Review emails require explicit ENABLE_REVIEW_EMAIL=1 as well as credentials. Do not enter confidential documents into the public demo.
-
-## Product priorities
-
-In the treasury briefing the team described combining public data with internal constraints, transferring information to Excel and converting floor-based figures to cap-based scenarios. These workflows drive the prototype. Time savings and generalization across issuers require a separate timed evaluation and held-out filings.
-
-## Architecture
-
-<img src="docs/architecture.png" alt="Gatekeeper architecture: inputs, local reading, Claude extraction, code checks, maker and checker, outputs" width="100%">
-
-<details>
-<summary><b>Detailed flow (Mermaid)</b></summary>
+### What moves a case forward
 
 ```mermaid
-flowchart TB
-  subgraph IN["Inputs"]
-    RHP["RHP PDF<br/>554 pages"]
-    SNAP["Provided snapshots<br/>price-band ad, NSE/BSE,<br/>anchor letter"]
-    POL["Investment Policy<br/>+ exposure book"]
-  end
-
-  subgraph ING["Ingest · local"]
-    TXT["Text per page<br/>+ SHA-256"]
-    OCR["OCR scanned pages<br/>MuPDF + Tesseract"]
-    SEL["Page selection<br/>rules, 48 of 554"]
-  end
-
-  subgraph EXT["Extract and verify"]
-    LLM["Claude<br/>value + page + quote<br/><i>Bedrock in production</i>"]
-    VER["Citation check · code<br/>quote on page? value in quote?<br/>page correction"]
-  end
-
-  subgraph GAP["Fill [●] gaps"]
-    INBOX["Snapshot inbox<br/>dated + hashed"]
-    WEB["Exa + Firecrawl<br/><i>only if the bank allows</i>"]
-    REC["Reconcile<br/>agreed / conflict"]
-  end
-
-  subgraph CALC["Analyse · code, no AI"]
-    RAT["Ratios<br/>formulas shown"]
-    PCHK["7 policy checks<br/>+ limits"]
-    RISK["Risk checklist<br/>every period"]
-  end
-
-  subgraph HUM["People"]
-    MAK["Maker clears exceptions<br/>dictation: Deepgram"]
-    NOTE["Notify checker<br/>Resend"]
-    CHK["Checker approves<br/>four-eyes, server-enforced"]
-  end
-
-  subgraph OUT["Outputs"]
-    XLS["IPO Working · Excel"]
-    DOC["IC Note · Word"]
-    EXR["Exception report"]
-    AUD["Audit log<br/>SHA-256 hash chain"]
-  end
-
-  RHP --> TXT --> OCR --> SEL --> LLM --> VER
-  SNAP --> INBOX --> REC
-  WEB -.-> REC
-  REC --> VER
-  VER --> RAT & PCHK & RISK
-  POL --> PCHK
-  RAT & PCHK & RISK --> MAK --> NOTE --> CHK
-  CHK --> XLS & DOC & EXR & AUD
-
-  classDef ai fill:#3a1f12,stroke:#f2622e,color:#ffe3c9
-  classDef code fill:#1c1c1f,stroke:#ffb347,color:#fafafa
-  classDef person fill:#2a1420,stroke:#d6336c,color:#ffd6e5
-  classDef input fill:#141416,stroke:#6b6b73,color:#edf2f4
-  class LLM,WEB ai
-  class TXT,OCR,SEL,VER,INBOX,REC,RAT,PCHK,RISK,XLS,DOC,EXR,AUD code
-  class MAK,NOTE,CHK person
-  class RHP,SNAP,POL input
+flowchart TD
+    A[Upload RHP and supporting files] --> B[Identify issuer and index PDF pages]
+    B --> C[Collect cited readings]
+    C --> D{Enough matching evidence?}
+    D -->|Yes| E[Record verified fact]
+    D -->|Missing or conflicting| F[Show source and request review]
+    F -->|Correction with reason| E
+    F -->|Awaiting filing| G[Keep exception in draft]
+    E --> H[Compare bids and test policy]
+    G --> H
+    H --> I[Generate revision-specific draft pack]
+    I --> J{Checks clear and audit intact?}
+    J -->|Review needed| F
+    J -->|Eligible case| K[Independent checker reviews recommendation]
+    K --> L[Record approval and revision]
 ```
 
-</details>
+The maker prepares the case. A separate checker reviews eligible approvals. The committee retains the investment decision. Judges can inspect and regenerate drafts without signing a decision.
 
-**Orchestration.** The whole case is one [Mastra](https://mastra.ai) workflow of eight stages: ingest, extract, fill gaps, analyse, maker review, notify checker, checker approval, publish. The two human stages suspend the run until a person acts. **Guard rails around the model:** an allowlist of models, a price check before every call, a hard budget cap in code, and every call traced in Langfuse.
+## System design
 
-| Layer | Where | AI? |
-|---|---|---|
-| Text per page, SHA-256, OCR | `app/src/lib/ingestion/` | no |
-| Value + page + verbatim quote | `app/src/lib/extraction/extract-fields.ts` | **Claude** |
-| Citation check and page correction | `app/src/lib/extraction/verify-citation.ts` | no |
-| Gap-fill from snapshots, reconcile | `app/src/lib/gapfill/` | proposes only |
-| Ratios, policy checks, limits | `app/src/lib/calc-engine/`, `app/src/lib/case/` | no |
-| Gate, resolve, maker–checker approve | `app/src/lib/case/case.ts` | no |
-| Workflow | `app/src/lib/workflow/case-workflow.ts` | no |
-| Hash-chained audit log | `app/src/lib/audit/` | no |
-| Excel and Word outputs | `app/src/lib/templates/` | no |
-| Budget guard and tracing | `app/src/lib/llm/` | no |
+![System architecture showing the browser, local extraction, optional Groq call, evidence checks, calculations, review and versioned exports](docs/system-design.svg)
 
-### Startup tools, each with one job
+| Component | Responsibility | Implementation |
+| :--- | :--- | :--- |
+| Deal inbox | Accept a document packet, show progress and reopen a saved review | [Next.js inbox](app/src/app/inbox/page.tsx) · [Import queue](app/src/app/api/imports/route.ts) |
+| Document intake | Identify files by SHA-256, read PDF text, recover scanned policy text and match notices | [Packet parsing](app/src/lib/ingestion/packet.ts) · [OCR](app/src/lib/ingestion/scan.ts) · [Discovery](app/src/lib/ingestion/discovery.ts) |
+| Extraction | Align financial periods, compare statement readings and locate missing values | [RHP reader](app/src/lib/ingestion/general.ts) · [Financial history](app/src/lib/ingestion/statements.ts) |
+| Assisted reading | Select relevant public excerpts and request structured, quoted suggestions from Groq | [Groq client](app/src/lib/ingestion/groq.ts) · [Citation verification](app/src/lib/extraction/verify-citation.ts) |
+| Financial analysis | Evaluate reported figures, ratios, sensitivities and dated peer comparisons | [Metrics](app/src/lib/calc-engine/financial-metrics.ts) · [Reconciliation](app/src/lib/case/reconcile.ts) · [Market evidence](app/src/lib/case/market-analysis.ts) |
+| Policy review | Parse clauses, apply exposure balances and show the reason for each result | [Policy extraction](app/src/lib/ingestion/investment-policy.ts) · [Rules](app/src/lib/calc-engine/policy-rules.ts) · [Exposure](app/src/lib/case/exposure.ts) |
+| Review history | Isolate guest workspaces, check roles, archive revisions and chain audit events | [Workspace scope](app/src/lib/review-scope.ts) · [Access](app/src/lib/access.ts) · [Store](app/src/lib/case/store.ts) · [Audit chain](app/src/lib/audit/audit-chain.ts) |
+| Document generation | Render the approved revision or a labelled draft, validate formulas and bundle the results | [Pack generator](app/src/lib/templates/pack.ts) · [Independent calculation](app/src/lib/templates/independent.ts) |
 
-| Tool | YC | Job | Leaves the bank |
-|---|---|---|---|
-| Mastra | W25 | Runs the case; pauses for the maker, then the checker | Nothing: runs inside the app |
-| Exa | S21 | Finds facts the RHP leaves as [●], on approved domains only | Off unless the bank allows live fetch |
-| Firecrawl | S22 | Saves each fetched page as a dated, hashed snapshot | Off unless the bank allows live fetch |
-| Deepgram | W16 | Dictated reasons in English or Hindi | A short audio clip |
-| Langfuse | W23 | Cost, tokens and answer-key scores for every call | Metadata; self-hostable |
-| Resend | W23 | Emails the checker when the case is ready | A link, no figures |
+### How an AI reading becomes a review item
 
-Each tool is optional. Without its key the stage is marked skipped on the timeline; verification, policy, the gate and the audit log never depend on a third party.
+Gatekeeper searches the entire RHP locally for fields that still need a value. A page locator alone keeps a field eligible for extraction. For an assisted upload, the server selects up to ten relevant excerpts and sends them with the requested fields to Groq’s `openai/gpt-oss-20b` model. The policy, exposure file and reviewer credentials stay outside that request.
 
-## Results on Tonbo Imaging’s RHP
+A proposed value must appear in the quoted passage on the cited PDF page. Additional checks distinguish the issue component, reporting period and ownership scope. For example, Tonbo’s cover gives **12,174,046 shares** under offer for sale. A quote containing just the number cannot substantiate a fresh issue. This distinction is covered by a [regression test](app/src/lib/ingestion/groq.test.ts).
 
-The benchmark checks **saved extraction records** against one builder-labelled RHP. It uses the same 28 findable fields and four expected absences for all runs. An omitted field counts against coverage even when an older extraction schema lacked it.
+The reviewer can inspect a proposal before accepting it. Gatekeeper records the reason and source of a correction. The calculation engine computes the financial results and the policy engine determines each check’s status.
 
-| Run | Values matched | Explicit absences correct | Raw pages outside key / found | Final pages outside key / accepted | Checked coverage | Found values referred |
-|---|---:|---:|---:|---:|---:|---:|
-| 1 | 23/28 | 4/4 | 1/23 | 1/20 | 19/28 | 3 |
-| 2 | 25/28 | 4/4 | 8/25 | 0/22 | 22/28 | 3 |
-| Latest | 28/28 | 4/4 | 0/28 | 0/25 | 25/28 | 3 |
+### How a revision stays consistent
 
-The latest run matched all 28 findable values under the answer key’s numerical and text matching rules. **25/28 (89.3%) passed automated checks.** Issue type, auditor qualifications and objects of the offer still required review. The remaining four key entries represent unavailable RHP values, including price-band limits.
-
-Run 1 has one accepted page outside the key. PDF page 396 contains the reported total borrowings of ₹1,160.64 million, while the answer key lists pages 92 and 432. Keep this discrepancy visible until an independent reviewer checks the period and table context.
-
-From the app directory, run `node scripts/eval-answer-key.ts` on Node 22.18+ for the offline report. Add `--json` for field-level details. No model, API key or telemetry is involved.
-
-- Checked coverage requires a verified record, matching value and catalogue unit, expected source file, final PDF page in the key, quote on that page and consistent proposal verification. The report joins records by field label and reads the stored corrected page independently.
-- Text matches use key terms. This test does not independently establish every fiscal period, table column, narrative claim or exported citation. The key needs a second reviewer. The result cannot establish accuracy across all mandatory fields or other issuers.
-- The latest saved extraction took 40 seconds and cost about $0.51 for 48 selected pages. It excludes downstream review and draft preparation.
-- `app/scripts/reconcile-ratios.ts` compares financial figures separately. Open Policy → RHP comparison to check six FY2026 ratios at printed precision. The reference figures and supplemental inputs are transcribed for the Tonbo document fingerprint. Page 397 reports 0.03× capital gearing using ₹177.80m net debt. Page 432 uses ₹774.31m for net debt / EBITDA. The two definitions are kept separate.
-
-## Run it locally
-
-```powershell
-cd app
-npm install
-npm test                         # unit and export integration tests
-npm run dev -- -p 3100           # http://localhost:3100
+```mermaid
+sequenceDiagram
+    actor Analyst
+    participant UI as Review screen
+    participant API as Case API
+    participant Store as Revision store
+    participant Export as Export service
+    Analyst->>UI: Correct a value and cite the source
+    UI->>API: Submit change with current revision
+    API->>Store: Compare with latest audit hash
+    alt Revision changed
+        API-->>UI: Request refresh before saving
+    else Current revision
+        API->>Store: Archive prior state and append event
+        API-->>UI: Updated case and policy results
+        UI->>Export: Request ZIP for this revision
+        Export->>Store: Read matching snapshot
+        Export->>Export: Render documents and verify formulas
+        Export-->>Analyst: Four files with one revision suffix
+    end
 ```
 
-Copy `app/.env.example` to `app/.env.local` and add keys to switch tools on. Without any key the app runs on the saved extraction.
+## Inside the committee pack
+
+| File | Who uses it | What to inspect |
+| :--- | :--- | :--- |
+| **IPO Working** · XLSX | Treasury analyst | Cited inputs, linked formulas, financial history, bid sizing and exposure |
+| **IC Note** · DOCX | Investment committee | Offer terms, financial trends, material risks, policy findings and reviewer recommendation |
+| **Exceptions** · CSV | Maker and checker | Unresolved fields, policy questions, calculation inputs and reconciliation differences |
+| **Audit** · JSON | Independent reviewer | Revision hash, event history, supporting evidence, policy checks and chain integrity |
+
+The Excel exporter checks generated formulas in code. On Railway, LibreOffice recalculates a disposable copy and compares the results with the stored values. A mismatch pauses the workbook export for review.
+
+## Evidence
+
+| Check | Observed result | Reproduce |
+| :--- | :--- | :--- |
+| Automated suite | **156 tests** passed across **33 test files** | Run `npm test` in `app/` |
+| Multi-issuer extraction | **6 RHPs** covering **4,125 pages** | [Benchmark method and results](app/benchmark-results.md) |
+| Hosted Veyora exercise | **76 formulas** matched independent recalculation | Import the five training files and download the ZIP |
+| Export consistency | **4 files** shared a revision identifier | Match filenames against `revision` in the audit JSON |
+| Guest separation | A second browser session received an empty inbox and a 404 for the first session’s upload | Open the same case URL in a separate browser profile |
+
+For a field-by-field review, compare the [Tonbo answer key](data/answer-key/Tonbo_RHP.answer-key.json), [saved extraction](data/processed/Tonbo_RHP.extraction.json) and [ratio reconciliation](data/processed/ratio-reconciliation.json). The benchmark reports generic first-pass coverage separately from the prepared cases.
+
+## AUreka evaluation
+
+The following weights come from the Theme 2 brief. Each row points to something a judge can inspect.
+
+| Evaluation area | Weight | Suggested check |
+| :--- | ---: | :--- |
+| Extraction accuracy | 20% | Compare a field’s value, period and unit with the source and Tonbo answer key. |
+| Numerical accuracy | 20% | Reproduce the whole-lot calculation above, then inspect the workbook recalculation result. |
+| Source traceability | 15% | Open **Facts**, follow a citation to the PDF and compare it with the quoted text. |
+| Policy compliance | 15% | Open **Policy**, inspect a threshold and check how the exposure snapshot affects headroom. |
+| Output completeness | 10% | Preview the note, download the pack and match the four outputs to the same revision. |
+| Productivity | 10% | Time the Veyora upload through first draft and compare it with preparing the same packet manually. |
+| Usability and auditability | 10% | Correct a field with a reason, regenerate the pack and inspect the revision in **Audit log**. |
+
+## Quick start
+
+Use Node.js 22 and npm. Clone the full repository so the app can find the public source documents and prepared cases.
+
+```bash
+git clone https://github.com/Maheswar-Sah00/gatekeeper.git
+cd gatekeeper/app
+npm ci
+npm run dev -- -H 127.0.0.1 -p 3140
+```
+
+Open [the local inbox](http://127.0.0.1:3140/inbox). For optional assisted extraction, put `GROQ_API_KEY` in `app/.env.local` and restart the server.
 
 <details>
-<summary><b>All scripts</b></summary>
+<summary><strong>Tests, production build and deployment</strong></summary>
 
-```powershell
-npx tsx scripts/ingest-rhp.ts        # PDF -> text per page + SHA-256
-npx tsx scripts/ocr-pages.ts         # OCR the scanned pages
-npx tsx scripts/extract-rhp.ts       # Claude extraction (~$0.50, needs ANTHROPIC_API_KEY)
-npx tsx scripts/reverify.ts          # re-run the code checks on saved runs, $0
-npx tsx scripts/eval-answer-key.ts   # score runs against the answer key, $0
-npx tsx scripts/reconcile-ratios.ts  # our ratios vs the RHP's printed ratios, $0
-npx tsx scripts/build-demo.ts        # assets for the static public demo
+Run these commands from `app/`.
+
+```bash
+npm test
+npm run build
+npm run start -- -H 127.0.0.1 -p 3140
 ```
+
+The [Railway service](https://gatekeeper-production-151b4d1e.up.railway.app/inbox) runs the Next.js application, the document queue and LibreOffice in one container with a persistent `/reviews` volume. See the [deployment runbook](app/RUNBOOK.md), [Dockerfile](app/Dockerfile) and [Railway configuration](railway.json).
 
 </details>
 
-## Repository
+<details>
+<summary><strong>Repository map</strong></summary>
 
-```
-app/            Next.js app: reviewer screen, API, case rules, workflow, tests
-data/raw/       Tonbo Imaging RHP (public SEBI filing)
-data/processed/ text per page, extraction runs, ratio reconciliation
-data/answer-key hand-checked answers for 32 facts
-deck/           pitch deck (HTML source + PDF)
-DESIGN.md       end-to-end design: people, journey, screens, tools, engineering
-```
+| Directory | Contents |
+| :--- | :--- |
+| [app/src/app](app/src/app) | Review screens, deal inbox and server routes |
+| [app/src/lib](app/src/lib) | Evidence, calculations, policy, case state, audit and output code |
+| [app/scripts](app/scripts) | Extraction, benchmarking, verification and setup tools |
+| [data/raw](data/raw) | Public prospectuses and supporting notices |
+| [data/processed](data/processed) | Saved cases, source pages and reconciliation records |
+| [docs](docs) | Training packet, application screenshots and system diagram |
+| [deck](deck) | Pitch presentation and source |
 
-## Data and deployment
+</details>
 
-- The current extraction script uses Claude. A bank-approved local or Copilot deployment remains to be tested.
-- Only public RHP pages reach the model. The Investment Policy, limits and approvals stay in code.
-- Web data comes from dated, hashed snapshots the bank provides; live fetch is off unless authorised.
-- Reviewer names are typed in this prototype; maker, checker and viewer logins come next.
+---
 
-<div align="center"><sub>Built by <a href="https://github.com/Maheswar-Sah00">Maheswar-Sah00</a> for AUreka 2026</sub></div>
+<div align="center">
+
+**Gatekeeper** · Built by [Maheswar Sahoo](https://github.com/Maheswar-Sah00) for AUreka 2026
+
+[Open the inbox](https://gatekeeper-production-151b4d1e.up.railway.app/inbox) · [Try Milestone Gears](https://gatekeeper-production-151b4d1e.up.railway.app/?issuer=milestone&tab=needs&tour=1#review) · [View the pitch deck](deck/Gatekeeper_AUreka.pdf)
+
+</div>

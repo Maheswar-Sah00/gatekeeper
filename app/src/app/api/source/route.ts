@@ -1,3 +1,4 @@
+import {scoped} from "@/lib/review-scope";
 import {access} from "@/lib/access";
 import {sourcePath,caseKey} from "@/lib/case/store";
 // GET /api/source?key=<field key> → the cited RHP page as an image plus highlight boxes for the quote.
@@ -11,7 +12,7 @@ export const dynamic = "force-dynamic";
 
 const RAW_DIR = path.resolve(process.cwd(), "../data/raw");
 
-export async function GET(req: Request) {
+async function handleGET(req: Request) {
   const identity=access(req,"read");
   if(identity instanceof Response)return identity;
 
@@ -28,3 +29,5 @@ export async function GET(req: Request) {
     image: `data:image/png;base64,${v.png.toString("base64")}`,
   });
 }
+
+export const GET=scoped(handleGET);

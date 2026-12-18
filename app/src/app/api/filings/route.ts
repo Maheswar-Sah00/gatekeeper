@@ -1,3 +1,4 @@
+import {scoped,reviewRoot} from "@/lib/review-scope";
 import {access} from "@/lib/access";
 import {caseKey} from "@/lib/case/store";
 import { createHash } from "node:crypto";
@@ -13,20 +14,20 @@ import { z } from "zod";
 
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
-const directory=path.join(process.env.GATEKEEPER_REVIEW_DIR || path.resolve(process.cwd(),"../data/reviews"),"filings");
+const directory=()=>path.join(reviewRoot(),"filings");
 const sha=(x:Buffer|string)=>createHash("sha256").update(x).digest("hex");
 const problem=(error:string,status=422)=>Response.json({error},{status});
 const safe=(v:string|null)=>v && /^[a-f0-9]{64}$/.test(v);
 function lookup(id:string){
  if(!safe(id))throw Error("Invalid reference.");
- const raw=fs.readFileSync(path.join(directory,id+".json"),"utf8");
+ const raw=fs.readFileSync(path.join(directory(),id+".json"),"utf8");
  if(sha(raw)!==id)throw Error("Document record changed. Please import again.");
  const evidence=JSON.parse(raw) as Evidence;
- const pdf=fs.readFileSync(path.join(directory,evidence.hash+".pdf"));
+ const pdf=fs.readFileSync(path.join(directory(),evidence.hash+".pdf"));
  if(sha(pdf)!==evidence.hash)throw Error("Document changed. Please import again.");
  return {pdf,evidence};
 }
-export async function GET(req:Request){
+async function handleGET(req:Request){
   const identity=access(req,"read");
   if(identity instanceof Response)return identity;
 
@@ -35,7 +36,7 @@ export async function GET(req:Request){
   return new Response(new Uint8Array(pdf),{headers:{"Content-Type":"application/pdf","Content-Disposition":"attachment; filename=notice.pdf","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
  }catch{return problem("Notice unavailable.",404)}
 }
-export async function POST(req:Request){
+async function handlePOST(req:Request){
   const identity=access(req,"write");
   if(identity instanceof Response)return identity;
 
@@ -56,8 +57,8 @@ export async function POST(req:Request){
   const data=Buffer.from(await file.arrayBuffer());
   if(!data.subarray(0,5).equals(Buffer.from("%PDF-")))return problem("Expected a PDF file.");
   const hash=sha(data), issuer=loadCase(caseKey(req)).issuerName;
-  fs.mkdirSync(directory,{recursive:true});
-  const target=path.join(directory,hash+".pdf");
+  fs.mkdirSync(directory(),{recursive:true});
+  const target=path.join(directory(),hash+".pdf");
   if(!fs.existsSync(target))fs.writeFileSync(target,data,{flag:"wx"});
   if(sha(fs.readFileSync(target))!==hash)return problem("Stored document failed integrity check.");
   const doc=await ingestPdf(target,file.name);
@@ -82,7 +83,11 @@ export async function POST(req:Request){
   const method=doc.needsOcr.length?"Local OCR · pages "+doc.needsOcr.join(", "):"PDF text";
   const evidence:Evidence=kind==="terms"?{...meta,...extractTerms(doc.pages,issuer),method}:{...meta,method,book:extractAnchor(doc.pages,issuer)};
   const raw=JSON.stringify(evidence), id=sha(raw);
-  fs.writeFileSync(path.join(directory,id+".json"),raw,{flag:"wx"});
+  fs.writeFileSync(path.join(directory(),id+".json"),raw,{flag:"wx"});
   return Response.json({id,evidence});
  }catch(e){return problem(e instanceof Error&&!/([A-Z]:[\\/]|ENOENT|EPERM|EACCES)/i.test(e.message)?e.message.slice(0,240):"Could not process this notice. Check the file and try again.")}
 }
+
+export const GET=scoped(handleGET);
+
+export const POST=scoped(handlePOST);

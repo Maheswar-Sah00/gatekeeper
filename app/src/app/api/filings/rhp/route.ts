@@ -1,3 +1,4 @@
+import {scoped} from "@/lib/review-scope";
 import {access} from "@/lib/access";
 import {sourcePath,caseKey} from "@/lib/case/store";
 import path from "node:path";
@@ -8,7 +9,7 @@ import {isMilestone} from "@/lib/ingestion/milestone";
 import {isTonbo} from "@/lib/ingestion/terms";
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
-export async function GET(req:Request){
+async function handleGET(req:Request){
   const identity=access(req,"read");
   if(identity instanceof Response)return identity;
 
@@ -20,3 +21,5 @@ export async function GET(req:Request){
  if(!view)return new Response("Page unavailable",{status:404});
  return new Response(new Uint8Array(view.png),{headers:{"Content-Type":"image/png","Cache-Control":"private, max-age=3600"}});
 }
+
+export const GET=scoped(handleGET);

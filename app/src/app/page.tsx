@@ -207,7 +207,7 @@ export default function Page() {
         blob=await response.blob();
         if(kind==="working"||kind==="bundle"){
           const check=response.headers.get("X-Calc-Parity")??"";
-          setParity(check.startsWith("matched-")?"LibreOffice confirmed "+check.slice(8)+" formulas.":"Built-in checks passed. Independent recalculation was unavailable.");
+          setParity(check==="no-formulas"?"No formulas to recalculate. Confirm financial inputs or save a bid comparison.":check.startsWith("matched-")?"LibreOffice confirmed "+check.slice(8)+" formulas.":"Built-in checks passed. Independent recalculation was unavailable.");
         }
       }
       const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; a.click();

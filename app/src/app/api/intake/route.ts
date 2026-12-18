@@ -1,3 +1,4 @@
+import {scoped} from "@/lib/review-scope";
 import {access} from "@/lib/access";
 import path from "node:path";
 import {loadExtraction} from "@/lib/case/case-from-extraction";
@@ -8,7 +9,7 @@ import {extractMilestone} from "@/lib/ingestion/milestone-extract";
 export const runtime="nodejs";
 let busy=false;
 
-export async function POST(req:Request){
+async function handlePOST(req:Request){
   const identity=access(req,"write");
   if(identity instanceof Response)return identity;
 
@@ -34,3 +35,5 @@ export async function POST(req:Request){
  }catch{return problem("Could not validate this edition. Check the local source PDF.",500)}
  finally{busy=false}
 }
+
+export const POST=scoped(handlePOST);

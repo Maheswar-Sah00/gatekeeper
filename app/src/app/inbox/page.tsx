@@ -47,11 +47,12 @@ function Deal({milestone,id}:{milestone:boolean;id?:string}){
  </article>
 }
 export default function Inbox(){
+ const [judge,setJudge]=useState(false);
  const [assisted,enable]=useState<string|null>(null);
  const [ids,list]=useState<string[]>([]);
  const [limit,showMore]=useState(6);
  const [error,fail]=useState("");
- useEffect(()=>{fetch("/api/uploads",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(!Array.isArray(d.ids))throw Error();list(d.ids);enable(d.assisted??null)}).catch(()=>fail("Could not load saved uploads."))},[]);
+ useEffect(()=>{fetch("/api/uploads",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(!Array.isArray(d.ids))throw Error();list(d.ids);enable(d.assisted??null);setJudge(d.judge===true)}).catch(()=>fail("Could not load saved uploads."))},[]);
  return <>
  <section className="city" id="inbox">
   <div className="bulletin">Gatekeeper &nbsp; / &nbsp; Treasury workspace</div>
@@ -71,6 +72,7 @@ export default function Inbox(){
  </section>
  <main className="dealInbox">
  <div id="start" className="sectionTitle"><small>01 / Deal inbox</small><h2>Start a review</h2></div>
+ {judge&&<p>Demo workspace · Use public or fictional files only. Your drafts are linked to this browser for up to 24 hours.</p>}
  <Upload assisted={assisted}/>
  {error&&<p role="alert">{error}</p>}
  {ids.length>0&&<section id="saved" className="panel"><h2>Your uploads</h2><div className="dealGrid">{ids.slice(0,limit).map(id=><Deal key={id} milestone={false} id={id}/>)}</div>

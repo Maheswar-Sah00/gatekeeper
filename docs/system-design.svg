@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="670" viewBox="0 0 1200 670" role="img" aria-labelledby="title desc">
+<title id="title">Gatekeeper · System architecture</title>
+<desc id="desc">The browser sends the packet to Next.js. Local parsing and optional Groq suggestions feed checks and review. The revision store preserves the evidence and produces four matching exports.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#ff896c"/></marker></defs>
+<rect width="1200" height="670" rx="24" fill="#0b0b0c"/>
+<g font-family="Arial, sans-serif" fill="#fafafa">
+<text x="40" y="49" font-size="19" font-weight="bold">Gatekeeper</text>
+<text x="1160" y="49" text-anchor="end" font-family="monospace" font-size="15" fill="#ffa18a">SYSTEM DESIGN  /  AUreka 02</text>
+<path d="M40 72H1160" stroke="#414143"/>
+<g transform="translate(40 104)">
+<rect width="332" height="148" rx="13" fill="#19191b" stroke="#424246"/>
+<text x="22" y="31" font-size="15" font-family="monospace" fill="#ffa18a">01  /  BROWSER</text>
+<text x="22" y="66" font-size="24" font-weight="bold">Deal inbox</text>
+<text x="22" y="99" fill="#d5d5da" font-size="17">Upload RHP and notices<tspan x="22" dy="24">Follow the five-step guide</tspan></text></g>
+<g transform="translate(434 104)">
+<rect width="332" height="148" rx="13" fill="#19191b" stroke="#424246"/>
+<text x="22" y="31" font-size="15" font-family="monospace" fill="#ffa18a">02  /  NEXT.JS</text>
+<text x="22" y="66" font-size="24" font-weight="bold">Intake queue</text>
+<text x="22" y="99" fill="#d5d5da" font-size="17">Hash files and read PDF pages<tspan x="22" dy="24">Recover scanned text with OCR</tspan></text></g>
+<g transform="translate(828 104)">
+<rect width="332" height="148" rx="13" fill="#281a17" stroke="#424246"/>
+<text x="22" y="31" font-size="15" font-family="monospace" fill="#ffa18a">03  /  OPTIONAL</text>
+<text x="22" y="66" font-size="24" font-weight="bold">Groq</text>
+<text x="22" y="99" fill="#d5d5da" font-size="17">Selected public RHP excerpts<tspan x="22" dy="24">Return values with quoted text</tspan></text></g>
+<g transform="translate(828 324)">
+<rect width="332" height="148" rx="13" fill="#19191b" stroke="#424246"/>
+<text x="22" y="31" font-size="15" font-family="monospace" fill="#ffa18a">04  /  TYPESCRIPT</text>
+<text x="22" y="66" font-size="24" font-weight="bold">Evidence checks</text>
+<text x="22" y="99" fill="#d5d5da" font-size="17">Match quote, page and period<tspan x="22" dy="24">Refer conflicts to a reviewer</tspan></text></g>
+<g transform="translate(434 324)">
+<rect width="332" height="148" rx="13" fill="#19191b" stroke="#424246"/>
+<text x="22" y="31" font-size="15" font-family="monospace" fill="#ffa18a">05  /  REVIEW</text>
+<text x="22" y="66" font-size="24" font-weight="bold">Bid and policy</text>
+<text x="22" y="99" fill="#d5d5da" font-size="17">Calculate lots and exposure<tspan x="22" dy="24">Record decisions and reasons</tspan></text></g>
+<g transform="translate(40 324)">
+<rect width="332" height="148" rx="13" fill="#19191b" stroke="#424246"/>
+<text x="22" y="31" font-size="15" font-family="monospace" fill="#ffa18a">06  /  EXPORT</text>
+<text x="22" y="66" font-size="24" font-weight="bold">Committee pack</text>
+<text x="22" y="99" fill="#d5d5da" font-size="17">Excel working and Word note<tspan x="22" dy="24">Exceptions CSV and audit JSON</tspan></text></g>
+<g stroke="#ff896c" stroke-width="2" fill="none" marker-end="url(#arrow)">
+<path d="M372 178H426"/><path d="M766 178H820" stroke-dasharray="5 5"/><path d="M994 252V316" stroke-dasharray="5 5"/>
+<path d="M600 252V286H900V316"/><path d="M828 398H774"/><path d="M434 398H380"/>
+<path d="M600 472V540" marker-start="url(#arrow)"/><path d="M206 548V480"/><path d="M994 472V540"/>
+</g>
+<text x="675" y="278" font-size="15" fill="#ddd">Local readings</text>
+<rect x="40" y="548" width="1120" height="86" rx="12" fill="#f4ede5"/>
+<text x="64" y="583" font-size="22" font-weight="bold" fill="#19191b">Revision store</text>
+<text x="64" y="612" font-size="17" fill="#38383b">Source PDFs, case state, saved scenarios and a hash-linked event history</text>
+<text x="1136" y="598" text-anchor="end" font-size="17" font-family="monospace" fill="#52352e">Railway  /reviews</text>
+</g></svg>

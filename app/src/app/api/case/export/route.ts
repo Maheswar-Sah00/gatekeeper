@@ -1,3 +1,4 @@
+import {scoped} from "@/lib/review-scope";
 import {access} from "@/lib/access";
 import {independentCheck} from "@/lib/templates/independent";
 import {replayAllotment} from "@/lib/ingestion/milestone-final";
@@ -8,7 +9,7 @@ import { loadCase,priorCase,replayTimestamp } from "@/lib/case/store";
 import { renderPack, type Kind } from "@/lib/templates/pack";
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
-export async function GET(req:Request){
+async function handleGET(req:Request){
   const identity=access(req,"read");
   if(identity instanceof Response)return identity;
 
@@ -54,3 +55,5 @@ export async function GET(req:Request){
   }
   return new Response(new Uint8Array(f.bytes),{headers:{"X-Calc-Parity":parity,"Content-Type":f.type,"Content-Disposition":'attachment; filename="'+f.name+'"',"Cache-Control":"private, no-store"}});
 }
+
+export const GET=scoped(handleGET);
